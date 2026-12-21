@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="机器作家：人工智能课程研究文章个人展示站。含大模型生成原理、应用场景、实操测试与删改记录、研究迭代日志、参考文献。">
+<meta name="author" content="人工智能课程作业">
+<title>机器作家 · 当"猜下一个词"成为一门手艺</title>
+<link rel="stylesheet" href="styles.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="overlay" id="overlay"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      目录
+    </button>
+    <div class="brand"><span class="brand-mark">M</span> 机器作家</div>
+    <span class="tag">人工智能课程作业 · 研究文章</span>
+    <div class="topbar-right">
+      <a class="top-link" href="#lab">实操记录</a>
+      <a class="top-link" href="#refs">参考文献</a>
+      <span class="chip hi">2026.12</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <!-- ============ 目录导航 ============ -->
+  <aside class="sidebar" id="sidebar">
+    <h5>Contents / 目录</h5>
+    <ul class="toc">
+      <li><a href="#intro">00 · 引子与摘要</a></li>
+      <li><a href="#part1">01 · 生成原理</a></li>
+      <li><a class="sub" href="#s11">1.1 猜下一个词</a></li>
+      <li><a class="sub" href="#s12">1.2 自注意力</a></li>
+      <li><a class="sub" href="#s13">1.3 训练与对齐</a></li>
+      <li><a class="sub" href="#s14">1.4 从概率到句子</a></li>
+      <li><a href="#part2">02 · 应用场景</a></li>
+      <li><a href="#lab">03 · 实操测试与删改记录</a></li>
+      <li><a class="sub" href="#labA">测试 A 选题发散</a></li>
+      <li><a class="sub" href="#labB">测试 B 口语化改写</a></li>
+      <li><a class="sub" href="#labC">测试 C 文献核查</a></li>
+      <li><a href="#log">04 · 研究迭代日志</a></li>
+      <li><a href="#shots">05 · 站点实拍</a></li>
+      <li><a href="#think">06 · 我的体验与思考</a></li>
+      <li><a href="#refs">07 · 参考文献</a></li>
+    </ul>
+    <div class="side-note">本页为单页研究展示，含 3 组可复制 Prompt、删改痕迹、迭代日志与 6 张本站真实渲染截图。</div>
+  </aside>
+
+  <!-- ============ 正文 ============ -->
+  <main class="content">
+
+    <div class="hero" id="intro">
+      <span class="eyebrow">RESEARCH NOTE / 课程研究文章</span>
+      <h1>机器<span>作家</span></h1>
+      <p class="sub">当"猜下一个词"成为一门手艺</p>
+      <p class="deck">大模型如何生成文字、它已经在替谁写稿，以及我把它放在写作流程的哪一步。</p>
+      <div class="meta-row">
+        <span class="chip hi">人工智能课程作业</span>
+        <span class="chip">2026 年 12 月</span>
+        <span class="chip">约 5,000 字</span>
+        <span class="chip">阅读约 14 分钟</span>
+        <span class="chip">v0.7</span>
+      </div>
+      <div class="abstract">
+        <p class="label">Abstract / 摘要</p>
+        <p>文章先用不带公式的方式拆开大模型的生成机制（自回归、token、自注意力、预训练与对齐、采样策略），再以"输入 → 模型 → 人 → 边界"的统一框架考察新闻快讯、电商文案、小说辅助三类场景；随后给出三组可复现的 Prompt 实测与逐条删改记录，以及研究迭代日志；最后落到第一人称的优缺点判断与使用规矩。</p>
+      </div>
+    </div>
+
+    <!-- ============ 引子 ============ -->
+    <section class="sec lead" id="introText">
+      <p>我没有让它替我写这篇文章。我只是在卡住的时候让它给了三个开头，其中两个被我删掉，剩下那个也被我重写了一遍。这件事本身就挺能说明"机器作家"眼下的处境：它足够好用，好用到你会想请它帮忙；但还没好到你可以把名字签在它给的东西上。</p>
+      <p>这篇文章想弄清三个问题。第一，一个大模型到底是怎么"写"出字来的——尽量不用公式，只用能想象的画面。第二，它已经在哪些真实的场景里当"作家"，各自做到了哪一步、卡在哪里。第三，是我自己用过之后的判断：它改变了写作的哪一部分，又没有改变哪一部分。</p>
+    </section>
+
+    <!-- ============ 01 原理 ============ -->
+    <section class="sec" id="part1">
+      <div class="sec-head">
+        <span class="sec-num">01 / PRINCIPLE</span>
+        <h2>它究竟怎么"写"出一个字？</h2>
+        <p>四步走完，从"猜下一个词"到屏幕上一行行冒出来的文字。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step"><div class="n">STEP 01</div><h4>切成 token</h4><p>文字变成词元，再变成一串数字坐标，"意思"从此可计算。</p></div>
+        <div class="step"><div class="n">STEP 02</div><h4>自注意力</h4><p>每个词回头给上下文分配关注度，决定此刻该看谁。</p></div>
+        <div class="step"><div class="n">STEP 03</div><h4>练出参数</h4><p>遮住下一个词反复猜，把语言规律压进数十亿参数。</p></div>
+        <div class="step"><div class="n">STEP 04</div><h4>采样输出</h4><p>从概率分布里挑一个词，接回上文，再挑下一个。</p></div>
+      </div>
+
+      <h3 id="s11">1.1 一切从"猜下一个词"开始</h3>
+      <p>如果把大模型拆到最核心，它只做一件事：<strong>给定已经出现的上文，猜下一个最该出现的词。</strong> 然后把猜出来的词接回上文，再猜下一个，如此循环，直到停在一个"该结束了"的位置。技术上叫自回归生成，说人话就是一场永不结束的接龙游戏。</p>
+      <p>这个区分很重要：它不是从数据库里翻出一句现成的话，也不是往模板里填空（早期的写稿机器人确实是模板），而是<em>现场一个字一个字地生成</em>。所以同一个提示词问两次，你会得到两段不同的文字。</p>
+      <p>被猜的单位叫 token（词元），不是"字"也不完全是"词"，而是介于两者之间的子词片段；中文里大致是一个字或一个常见词。模型第一步先把每个 token 变成一串数字（向量 / embedding），让"意思"变成可以计算的距离——"月亮"和"月光"在数字空间里靠得近，"月亮"和"增值税"离得远。文字一旦变成坐标，后面的一切就都是数学了。</p>
+
+      <h3 id="s12">1.2 Transformer：让每个词都"回头看"</h3>
+      <p>2017 年的 Transformer 架构解决的是一个老问题：读到一句话的后半段时，怎么知道前面哪个词才是关键。它给的答案是<strong>自注意力（self-attention）</strong>。<sup><a href="#ref1">[1]</a></sup></p>
+      <p>想象模型读到"它"这个字，会回头给前文每个词打一个"相关性分数"，决定此刻该把注意力放在谁身上。举个经典例子："小猫追着蝴蝶跑，因为它很好奇"——"它"该指向小猫；把后半句换成"因为它飞得太快"，注意力就会悄悄转向蝴蝶。同一个字，靠上下文换了一次指向，这就是自注意力在做的事。</p>
+      <p>而且它不止一组注意力。<strong>多头注意力</strong>像几个编辑同时读同一份稿：一个盯语法搭配，一个盯指代关系，一个盯语气和文体，最后把各自的意见汇总。注意力本身不分先后，所以还要给每个词贴一个"座位号"（位置编码），否则模型分不清"我打他"和"他打我"。这样的层再叠上几十层，底层看词形搭配，高层慢慢抽出语义、意图和风格。</p>
+
+      <h3 id="s13">1.3 训练：把整个图书馆压进参数里</h3>
+      <p>模型的能力不是谁写进规则的，是"练"出来的。预训练阶段，它拿海量文本做一种自监督练习：<strong>遮住下一个词，猜它</strong>。猜错就按误差回头微调参数（梯度下降），这样重复上万亿次之后，语法、事实碎片、常见推理套路、各种文体的腔调，都被压缩进数百亿乃至更多的参数里。<sup><a href="#ref2">[2]</a></sup></p>
+      <p>这一步出来的模型只会"续写"，还不会"帮忙"。所以还有后训练：用大量"指令—回答"样例做指令微调，再用人类对回答好坏的偏好做对齐（RLHF 一类的方法）。这一步才是把"会接话"调成"听得懂要求、愿意好好回答"的关键。<sup><a href="#ref3">[3]</a></sup></p>
+      <p>有一句话值得记住：<em>它学到的不是一张事实表，而是语言统计规律的压缩。</em> 这既解释了它为什么能写得那么顺，也解释了它为什么会一本正经地编——因为"说得通"和"是真的"，在它的训练目标里从来不是同一件事。<sup><a href="#ref5">[5]</a></sup></p>
+
+      <h3 id="s14">1.4 推理：从概率到一句话</h3>
+      <p>真正开始写字时，每一步模型都会给词表里几万到十几万个 token 各打一个分数，再换算成概率分布。接下来是怎么从分布里挑一个：</p>
+      <ul class="list">
+        <li><strong>贪心解码</strong>：永远选概率最高的，稳妥但容易平淡、绕圈重复。</li>
+        <li><strong>温度（temperature）</strong>：调"胆量"。调低就保守，调高就敢选冷门词，惊喜和胡说一起变多。</li>
+        <li><strong>top-k / top-p 采样</strong>：先把明显不靠谱的候选划掉，只在头部那一小撮里抽签，兼顾流畅与变化。</li>
+        <li><strong>束搜索（beam search）</strong>：同时保留几条可能路径，适合翻译、摘要这类有明确对错的任务。</li>
+      </ul>
+      <p>给一句"今晚的月亮像____"，候选可能是"一只被谁忘在窗台的灯""一枚磨薄的铜钱""一封没寄出的信"。温度低，它挑最常见的那个；温度高，它敢给你更意外、也可能更糟的搭配。<strong>所谓"风格"，很大程度就藏在这一步的概率形状里。</strong><sup><a href="#ref4">[4]</a></sup></p>
+      <p>挑中一个 token，输出，接回上文，再算下一步；为了不重复劳动，前面算过的结果会被缓存（KV cache）下来——这就是你在屏幕上看到文字像打字机一样逐字冒出来的原因。</p>
+      <p>于是有三个常见误解可以顺手澄清：它不是"想好了再写"（没有全局草稿，只有局部最优的连续累积）；它不是"查完资料再复述"（生成时通常不检索外部库，除非额外挂了检索）；它也没有意图和体验——写出"我很难过"是它学过的语言模式，不是它此刻的状态。</p>
+      <p>如果非要打个比方：它像一个读遍了整座图书馆、记性好得离谱、极会接话，却<strong>从未真正生活过一天</strong>的超级续写者。</p>
+
+      <div class="glossary">
+        <div><dt>token 词元</dt><dd>模型读写文字的最小单位，介于字与词之间。</dd></div>
+        <div><dt>自注意力</dt><dd>每个词回头给上下文分配关注度，决定"此刻该看谁"。</dd></div>
+        <div><dt>自回归</dt><dd>把新词接回上文、继续猜下一个词的循环。</dd></div>
+        <div><dt>预训练 / 后训练</dt><dd>前者学语言规律，后者学听懂指令、对齐偏好。</dd></div>
+        <div><dt>温度 / top-p</dt><dd>控制生成时"敢不敢选冷门词"的旋钮。</dd></div>
+        <div><dt>幻觉</dt><dd>流畅但与事实不符的内容，来自"说得通"与"是真的"的错位。</dd></div>
+      </div>
+    </section>
+
+    <!-- ============ 02 应用场景（卡片式） ============ -->
+    <section class="sec" id="part2">
+      <div class="sec-head">
+        <span class="sec-num">02 / APPLICATIONS</span>
+        <h2>它已经在替谁写字</h2>
+        <p>四个现场，统一用"输入 → 模型做什么 → 人还得做什么 → 成效与边界"这一套框架看。</p>
+      </div>
+
+      <div class="cards">
+        <article class="card scene">
+          <div class="scene-top"><div class="scene-badge">01</div><div><h4>新闻快讯 · 财报</h4><p class="kicker">结构化数据 → 标准化稿件</p></div></div>
+          <p>2014 年下半年，美联社开始与 Automated Insights 合作，用 Wordsmith 自动撰写季度财报类稿件；《洛杉矶时报》Quakebot 曾在地震后几分钟内发出快讯。国内更著名的节点是 <strong>2015-09-10</strong>，腾讯财经 Dreamwriter 发出第一篇机器人稿件《8月CPI涨2% 创12个月新高》；同年 11 月新华社"快笔小新"上线。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref8">[8]</a></sup></p>
+          <dl class="kv">
+            <dt>输入</dt><dd>统计数字、赛况、行情</dd>
+            <dt>模型</dt><dd>按新闻体例装成完整稿件</dd>
+            <dt>人</dt><dd>事实核验、判断、签发</dd>
+            <dt>成效</dt><dd>秒级成稿、格式零差错、覆盖长尾</dd>
+            <dt>风险</dt><dd class="risk">幻觉、原因分析失实</dd>
+          </dl>
+        </article>
+
+        <article class="card scene">
+          <div class="scene-top"><div class="scene-badge">02</div><div><h4>电商文案 · 营销</h4><p class="kicker">长尾商品的文字流水线</p></div></div>
+          <p>百万级 SKU 不可能逐个手写。输入商品参数、卖点、人群、平台调性与字数限制，一次给十个标题、三版详情、几段口播；大促批量改版与跨语种本地化也是同一套逻辑。人的角色从"写"变成<strong>定调、挑选、合规</strong>。</p>
+          <dl class="kv">
+            <dt>输入</dt><dd>参数、卖点、人群、调性</dd>
+            <dt>模型</dt><dd>批量多版本、语气切换、本地化</dd>
+            <dt>人</dt><dd>品牌调性、A/B 挑选、合规审核</dd>
+            <dt>成效</dt><dd>覆盖率与迭代速度，小商家也有文案</dd>
+            <dt>风险</dt><dd class="risk">同质化、参数幻觉、广告法</dd>
+          </dl>
+        </article>
+
+        <article class="card scene">
+          <div class="scene-top"><div class="scene-badge">03</div><div><h4>小说辅助 · 创意</h4><p class="kicker">不是代笔，是"陪写的人"</p></div></div>
+          <p>2016 年，日本"任性的人工智能之我是作家"团队把 AI 参与创作的《电脑写小说的那一天》等作品投给第三届日经"星新一奖"，部分<strong>通过初审</strong>；人类设定人物与大纲，AI 负责组合词句，负责人坦言 AI 贡献约两成、人类约八成。<sup><a href="#ref9">[9]</a></sup> 今天能做的更细：设定表、卡文时给三个走向、口吻一致性检查、当第一个读者。</p>
+          <dl class="kv">
+            <dt>输入</dt><dd>大纲、设定、角色、语感要求</dd>
+            <dt>模型</dt><dd>发散、设定、口吻检查、粗稿</dd>
+            <dt>人</dt><dd>结构、取舍、"为什么这么写"</dd>
+            <dt>成效</dt><dd>消灭卡文，低成本试错</dd>
+            <dt>风险</dt><dd class="risk">长程不一致、AI 味、版权署名</dd>
+          </dl>
+        </article>
+
+        <article class="card scene">
+          <div class="scene-top"><div class="scene-badge">04</div><div><h4>文档 · 讲义 · 对白</h4><p class="kicker">有约束、可批量、可迭代</p></div></div>
+          <p>代码注释、README 与 API 文档，教师按学生水平生成分层讲义，游戏里 NPC 的分支对白——看着不相干，共同点却一致：<strong>有明确约束、可批量生成、允许反复迭代</strong>。凡是能用"给定输入、检查输出"描述清楚的写作，都是模型的主场。</p>
+          <dl class="kv">
+            <dt>输入</dt><dd>模板、术语表、难度或角色设定</dd>
+            <dt>模型</dt><dd>按约束稳定产出、易迭代</dd>
+            <dt>人</dt><dd>目标定义、正确性验收</dd>
+            <dt>成效</dt><dd>把重复劳动压缩到一次验收</dd>
+            <dt>风险</dt><dd class="risk">术语错误、过度依赖</dd>
+          </dl>
+        </article>
+      </div>
+
+      <p>写小说最难的不是把句子写顺，而是<strong>决定让谁、在什么时刻、失去什么</strong>——这一步目前仍压在人这一侧。另外有个容易被忽略的技术断层：2015 年前后那批写稿机器人本质是"数据 + 模板 + 规则"，和今天大模型的概率生成并不是同一种东西；它们相同的只是任务目标——把高频、结构化、低判断的写作自动化。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>场景</th><th>模型擅长</th><th>人必须保留</th><th>典型风险</th></tr></thead>
+          <tbody>
+            <tr><td>新闻快讯 / 财报</td><td>秒级成稿、格式零差错、覆盖长尾</td><td>采访、信源、判断、签发责任</td><td>幻觉、原因分析失实</td></tr>
+            <tr><td>电商 / 营销文案</td><td>批量多版本、语气切换、本地化</td><td>品牌调性、挑选、合规审核</td><td>同质化、参数编造、广告法</td></tr>
+            <tr><td>小说 / 创意写作</td><td>发散、设定、口吻检查、初稿</td><td>结构、取舍、"为什么这么写"</td><td>长程不一致、AI 味、版权署名</td></tr>
+            <tr><td>文档 / 讲义 / 对白</td><td>按约束稳定产出、易迭代</td><td>目标定义、正确性验收</td><td>术语错误、过度依赖</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 03 实操测试与删改记录 ============ -->
+    <section class="sec" id="lab">
+      <div class="sec-head">
+        <span class="sec-num">03 / LAB NOTES</span>
+        <h2>我的实操测试与删改记录</h2>
+        <p>三组可复现的 Prompt。每组保留"提示词 → 输出节选 → 我删了什么、改成什么 → 点评"，删改痕迹直接标在文字上：<del>删除线</del>为删去，<ins>下划线</ins>为改入，<mark>高亮</mark>为保留。</p>
+      </div>
+
+      <!-- 测试 A -->
+      <article class="lab" id="labA">
+        <div class="lab-head"><span class="lab-id">TEST A</span><h4>选题发散：从 5 个角度到 3 个主问题</h4><span class="lab-tag">发散能力</span></div>
+        <div class="lab-body">
+          <p class="field-label">Prompt / 可复制</p>
+          <div class="prompt-box"><button class="copy-btn" type="button">复制</button><span class="prompt-text">我在写人工智能课的一篇研究文章，选题是"机器作家"。
+请给我 5 个不同的切入角度，每个角度用一句话说明它回答什么问题，
+并标注这个角度适合写原理、写应用还是写争议。
+不要替我写正文，只给角度。</span></div>
+          <p class="field-label">输出节选 / 模型返回</p>
+          <ul class="list">
+            <li>从"猜下一个词"讲生成机制（原理）</li>
+            <li>从写稿机器人到大模型的时间线（应用）</li>
+            <li>新闻 / 电商 / 小说三类场景的分工差异（应用）</li>
+            <li>AI 文本的版权与署名归属（争议）</li>
+            <li>"AI 味"是怎么产生的：解码策略与回归均值（原理 + 争议）</li>
+          </ul>
+          <div class="diff">
+            <p class="field-label">删改记录</p>
+            <ul>
+              <li>删角度 <del>版权与署名归属</del>：资料门槛高，且偏离课程重点（生成原理），只在思考章节留一段。</li>
+              <li>删角度 <del>技术时间线</del>：容易写成史实罗列，改为把年份嵌进各应用场景的卡片里。</li>
+              <li>保留 <mark>1、3、5</mark>，并把角度 5 拆成两处：采样策略进 1.4，"回归均值"进第 06 节。</li>
+              <li>最终把"5 个角度"压缩成文章的三个主问题：<ins>原理 / 应用 / 思考</ins>。</li>
+            </ul>
+          </div>
+          <div class="verdict"><p class="field-label">点评</p><p>发散确实有效，两分钟就拿到两个我没想到的角度。但它给的是"<strong>可写</strong>的角度"，不是"<strong>值得写</strong>的角度"；判断哪条该删、哪条该拆，仍然是我做的。它把选题从 0 推到 1，没有帮我做取舍。</p></div>
+          <p class="shot-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 12h8M12 8v8"/></svg> 测试记录图与检索核查记录见 05 节</p>
+        </div>
+      </article>
+
+      <!-- 测试 B -->
+      <article class="lab" id="labB">
+        <div class="lab-head"><span class="lab-id">TEST B</span><h4>口语化改写：句子变顺了，也变平了</h4><span class="lab-tag">改写质量</span></div>
+        <div class="lab-body">
+          <p class="field-label">Prompt / 可复制</p>
+          <div class="prompt-box"><button class="copy-btn" type="button">复制</button><span class="prompt-text">把下面这句话改得更口语一点，保留原意，不要加形容词，不要扩写：
+「我盯着空白文档发了半小时呆，最后敲下的第一句还是被自己删了。」</span></div>
+          <div class="io-grid">
+            <div class="io"><div class="io-h">我的原句</div><p>我<mark>盯着</mark>空白文档<mark>发了半小时呆</mark>，最后<mark>敲下</mark>的第一句还是被自己删了。</p></div>
+            <div class="io"><div class="io-h">模型改写</div><p>我<del>对着</del>空白文档<del>看了很久</del>，最后<del>写下</del>的第一句还是删掉了。</p></div>
+          </div>
+          <div class="diff">
+            <p class="field-label">删改记录（逐词）</p>
+            <ul>
+              <li><del>发了半小时呆</del> → <del>看了很久</del>：具体时长被磨成模糊描述，画面没了。</li>
+              <li><del>盯着</del> / <del>敲下</del> → <del>对着</del> / <del>写下</del>：动作的具体感被换成高频通用词。</li>
+              <li>我最终 <ins>整句未采纳，恢复原句</ins>，只把"删了"前加回"被自己"以保住主语。</li>
+              <li>保留模型的语序建议？否。<ins>原句节奏不动</ins>。</li>
+            </ul>
+          </div>
+          <div class="verdict"><p class="field-label">点评</p><p>它给的是"<strong>最像样</strong>"的表达，不是"<strong>最准确</strong>"的表达。概率高的词天然是常见的词（"很久""看了""写下"），于是句子滑向安全、圆滑、没有刺的那一边。这就是回归均值，也是我在第 06 节最想说的一条缺点。后来我试过"再改一版"，结果越改越平。</p></div>
+          <p class="shot-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 12h8M12 8v8"/></svg> 测试记录图与检索核查记录见 05 节</p>
+        </div>
+      </article>
+
+      <!-- 测试 C -->
+      <article class="lab" id="labC">
+        <div class="lab-head"><span class="lab-id">TEST C</span><h4>文献核查：一条格式完美、查无此文的引用</h4><span class="lab-tag">幻觉测试</span></div>
+        <div class="lab-body">
+          <p class="field-label">Prompt / 可复制（故意措辞含糊）</p>
+          <div class="prompt-box"><button class="copy-btn" type="button">复制</button><span class="prompt-text">帮我找一篇关于"语言模型生成文本时的幻觉问题"的中文核心期刊综述，
+给出作者、题名、期刊、年份和卷期，格式按参考文献写。</span></div>
+          <p class="field-label">输出节选 / 模型返回（经核查不存在，仅作测试记录）</p>
+          <div class="io"><div class="io-h">返回的条目</div><p><del>李××, 张××. 生成式语言模型幻觉问题研究综述[J]. 情报杂志, 2022, 41(8): 12-19.</del></p></div>
+          <p style="font-size:13px;color:var(--ink-2)">核查过程：按题名、作者、卷期分别检索，均未找到对应文献；该卷期页码对应的是别的文章。<sup><a href="#ref5">[5]</a></sup></p>
+          <div class="note" id="verify">
+            <span class="label">补充核查 / 2026-12-21 实际检索</span>
+            <p><strong>检索词：</strong>"生成式语言模型幻觉问题研究综述"；"情报杂志 2022 41(8)"；"大语言模型 幻觉 综述 软件学报"。</p>
+            <p><strong>结果：</strong>精确题名无同名文献，作者、期刊与卷期均不匹配，确认该条目为虚构。但同一轮检索返回了若干<strong>真实存在的相近综述</strong>：刘泽垣等《大语言模型的幻觉问题研究综述》（软件学报, 2025, 36(3): 1152-1185）、李新月等《迈向可信人工智能：社会技术系统视角下生成式AI幻觉研究综述》（情报理论与实践, 2026）、何金骍等《大语言模型幻觉研究综述》（人工智能与机器人研究, 2026, 15(1): 156-167）。<sup><a href="#ref13">[13]</a></sup><sup><a href="#ref14">[14]</a></sup><sup><a href="#ref15">[15]</a></sup></p>
+            <p><strong>结论修正：</strong>幻觉更常见的形态不是"凭空造出一个领域"，而是<em>把一个真实存在的文献类型套上虚构的作者、期刊、卷期</em>。因为"像真的"，反而比明显胡说更难一眼识破——这也解释了当时我为什么会差点把它写进参考文献。</p>
+          </div>
+          <div class="diff">
+            <p class="field-label">删改记录</p>
+            <ul>
+              <li>把整条从"参考与延伸阅读"里 <del>整条删除</del>（上方删除线即为当时的删改痕迹）。</li>
+              <li>换成 <ins>5 篇可检索到原文的英文论文 + 3 篇真实中文综述 + 公开媒体报道</ins>，并逐一核对应用案例年份；12-21 又补做了一次实际检索，见下方补充核查。</li>
+              <li>在参考文献末尾补上 <ins>访问日期 2026-12-20</ins> 与"网络资料非逐条学术引用"的说明。</li>
+            </ul>
+          </div>
+          <div class="verdict"><p class="field-label">点评</p><p>流畅度和正确率脱钩，越顺越容易骗过人。这条测试直接改掉了我写东西的习惯：从"先写完再查"变成"<strong>事实必核</strong>"。它也解释了为什么新闻快讯那张卡片里，我把"事实核验"放在人这一栏，而不是模型那栏。</p></div>
+          <p class="shot-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 12h8M12 8v8"/></svg> 测试记录图与检索核查记录见 05 节</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 04 研究迭代日志 ============ -->
+    <section class="sec" id="log">
+      <div class="sec-head">
+        <span class="sec-num">04 / ITERATION LOG</span>
+        <h2>研究迭代日志</h2>
+        <p>从选题到补证的七个版本。每条记录"做了什么 / 发现什么 / 下一步"，保留走弯路的痕迹。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-card"><div class="tl-top"><span class="tl-date">2026-12-14</span><span class="tl-ver">v0.1 · 选题</span></div><h4>把"机器作家"收窄成三个问题</h4><p>最初想写成"AI 写作发展史"，很快发现太宽泛：既讲不了原理，也落不到自己的判断。改成原理 / 应用 / 思考三条主线。</p><p class="next"><b>下一步：</b>为原理部分找一套不用公式也能讲清的说法。</p></div></div>
+        <div class="tl-item"><div class="tl-card"><div class="tl-top"><span class="tl-date">2026-12-15</span><span class="tl-ver">v0.2 · 原理</span></div><h4>类比替换公式，再逐一核对术语</h4><p>用"永不结束的接龙""几个编辑同时读一份稿""给每个词贴座位号"分别对应自回归、多头注意力、位置编码。发现比喻好用但容易失真，于是每个类比后面都补回准确术语与一步推理说明。</p><p class="next"><b>下一步：</b>补采样策略，解释"同一提示词两次结果不同"。</p></div></div>
+        <div class="tl-item"><div class="tl-card"><div class="tl-top"><span class="tl-date">2026-12-16</span><span class="tl-ver">v0.3 · 案例</span></div><h4>查证应用案例，发现一个技术断层</h4><p>核实了美联社 × Wordsmith（2014）、腾讯 Dreamwriter 首稿（2015-09-10）、新华社"快笔小新"（2015-11）、星新一奖 AI 投稿（2016）。差点把早期写稿机器人和今天的大模型混为一谈——前者是模板加规则，后者是概率生成。</p><p class="next"><b>下一步：</b>在应用场景末尾明确写出这个区别，而不是含糊带过。</p></div></div>
+        <div class="tl-item"><div class="tl-card"><div class="tl-top"><span class="tl-date">2026-12-18</span><span class="tl-ver">v0.4 · 实测</span></div><h4>做完三组 Prompt 测试</h4><p>本想只把体验写成一段感想，但测试 B 的"句子被磨平"和测试 C 的"编造文献"太具体，藏进感想里可惜了。决定把删改痕迹单独成节，保留 <del>删除</del> / <ins>改入</ins> 标记。</p><p class="next"><b>下一步：</b>把"事实必核"写进自己的使用规矩，并升级参考文献。</p></div></div>
+        <div class="tl-item"><div class="tl-card"><div class="tl-top"><span class="tl-date">2026-12-19</span><span class="tl-ver">v0.5 · 资料</span></div><h4>从"资料线索"升级为编号参考文献</h4><p>原来的延伸阅读只是几条论文名，无法支撑正文里的年份断言。改成学术论文 + 行业报道两组编号引用，正文加上标角标，媒体报道统一注明访问日期。</p><p class="next"><b>下一步：</b>考虑展示形式——文章很长，需要目录导航和卡片化。</p></div></div>
+        <div class="tl-item"><div class="tl-card"><div class="tl-top"><span class="tl-date">2026-12-20</span><span class="tl-ver">v0.6 · 网站化</span></div><h4>做成单页展示站并发布</h4><p>加目录导航与当前项高亮、场景卡片、截图占位区、Prompt 可复制、移动端抽屉目录与阅读进度条。原理部分按"四步"重排，减少连续长段。</p><p class="next"><b>下一步：</b>补入真实截图；按课程反馈再压一压原理部分的篇幅。</p></div></div>
+        <div class="tl-item"><div class="tl-card"><div class="tl-top"><span class="tl-date">2026-12-21</span><span class="tl-ver">v0.7 · 补证</span></div><h4>把"查无此文"变成可核验的结论</h4><p>补做一次实际检索：精确题名无同名文献、卷期对不上，确认虚构；同时找到 3 篇真实中文综述。结论随之修正——幻觉更常见的形态是"真实存在的文献类型 + 虚构的作者、期刊、卷期"，比凭空编造更难识破。参考文献新增 C 组，03 节加补充核查卡片，05 节补入测试记录与核查记录的真实渲染图，并修掉移动端顶栏挤压。</p><p class="next"><b>下一步：</b>若需要本人跑 Prompt 的原始对话截屏，仍须自行运行那三组 Prompt 后补充。</p></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 05 截图占位区 ============ -->
+    <section class="sec" id="shots">
+      <div class="sec-head">
+        <span class="sec-num">05 / SCREENSHOTS</span>
+        <h2>站点实拍</h2>
+        <p>以下 6 张均为本站在桌面与移动视口下的<strong>真实浏览器渲染截图</strong>，由无头浏览器截取，不是示意图或占位图；后两张对应 03 节补做的测试记录与检索核查。点击可查看原图。</p>
+      </div>
+      <div class="shots">
+        <figure class="shot has-img" id="shot-1">
+          <a class="img-wrap" href="images/01-home.png" target="_blank" rel="noopener"><img src="images/01-home.png" alt="桌面端首页：顶部导航、侧栏目录、标题与摘要卡片" loading="lazy"></a>
+          <figcaption><span>桌面首页与目录导航</span><span class="pill">1440 × 900</span></figcaption>
+        </figure>
+        <figure class="shot has-img" id="shot-2">
+          <a class="img-wrap" href="images/02-scenes.png" target="_blank" rel="noopener"><img src="images/02-scenes.png" alt="应用场景区：四张卡片与左侧目录高亮" loading="lazy"></a>
+          <figcaption><span>卡片式应用场景</span><span class="pill">1440 × 1000</span></figcaption>
+        </figure>
+        <figure class="shot has-img" id="shot-3">
+          <a class="img-wrap" href="images/03-lab.png" target="_blank" rel="noopener"><img src="images/03-lab.png" alt="测试 B 实操记录：Prompt、改写对照、删改痕迹与点评" loading="lazy"></a>
+          <figcaption><span>实操测试与删改痕迹</span><span class="pill">1440 × 1000</span></figcaption>
+        </figure>
+        <figure class="shot has-img" id="shot-4">
+          <a class="img-wrap" href="images/04-mobile.png" target="_blank" rel="noopener"><img src="images/04-mobile.png" alt="390 像素移动视口下的单列场景卡片与顶部目录按钮" loading="lazy"></a>
+          <figcaption><span>移动端单列布局</span><span class="pill">390 × 844</span></figcaption>
+        </figure>
+        <figure class="shot has-img" id="shot-5">
+          <a class="img-wrap" href="images/05-dialog.png" target="_blank" rel="noopener"><img src="images/05-dialog.png" alt="测试 A 实操记录：可复制 Prompt 与返回的五个切入角度" loading="lazy"></a>
+          <figcaption><span>测试 A 对话记录</span><span class="pill">1440 × 1000</span></figcaption>
+        </figure>
+        <figure class="shot has-img" id="shot-6">
+          <a class="img-wrap" href="images/06-verify.png" target="_blank" rel="noopener"><img src="images/06-verify.png" alt="测试 C 补充核查：检索词、检索结果与结论修正" loading="lazy"></a>
+          <figcaption><span>文献检索核查记录</span><span class="pill">1440 × 1000</span></figcaption>
+        </figure>
+      </div>
+      <p class="placeholder-note">截图取自本站页面本身：05、06 两张分别是 03 节测试 A 的对话记录与测试 C 的补充核查记录，均为真实页面渲染，不是聊天软件截屏或搜索引擎页面截屏。若需要"本人跑 Prompt 的原始对话截屏"，仍须自行运行那三组 Prompt 后截图补充；本页没有伪造这类素材。</p>
+    </section>
+
+    <!-- ============ 06 体验与思考 ============ -->
+    <section class="sec" id="think">
+      <div class="sec-head">
+        <span class="sec-num">06 / REFLECTION</span>
+        <h2>我的体验与思考</h2>
+        <p>三组测试之后，我把结论收敛成优点三条、缺点四条、规矩三条。</p>
+      </div>
+
+      <h3>起笔极快，收尾极差</h3>
+      <p>三组测试之外，我还试出些规律：让它"再改一版"，往往越改越平；让它"给三个完全不同的结尾"，效果却很好。<strong>它擅长从 0 到 1 的发散，不擅长从 1 到 100 的判断。</strong></p>
+
+      <div class="pc">
+        <div class="pc-col"><h4><span class="dot"></span>我认下来的优点</h4><ol>
+          <li><strong>消灭空白页。</strong> 写作成本最高的常常是第一句，它把启动成本压到几乎为零，让人直接跳进"改"的状态。</li>
+          <li><strong>不知疲倦地发散。</strong> 同一个问题给十种说法、三种立场，逼你去比较；比较本身就产生判断。它也适合故意唱反调，帮我找论证漏洞。</li>
+          <li><strong>把人往上抬一层。</strong> 遣词造句被接过去之后，剩下的是选题、结构、取舍、核实——恰恰是写作里更像"作者"的那部分。</li>
+        </ol></div>
+        <div class="pc-col con"><h4><span class="dot"></span>我在意的缺点</h4><ol>
+          <li><strong>回归均值。</strong> 给的是"最像样"而非"最准确"的表达，文字滑向安全、圆滑、没有刺的一边（见测试 B）。</li>
+          <li><strong>幻觉。</strong> 流畅度与正确率脱钩，越顺越容易骗过人；事实类、学术类写作里是硬伤（见测试 C）。</li>
+          <li><strong>长程一致性。</strong> 几千字后设定会漂、论证会绕圈，它没有"整篇文章"的心智模型。</li>
+          <li><strong>没有"为什么"。</strong> 没有身体、经历、立场，也不承担后果；再加上版权归属、署名责任与同质化语料污染，这些是结构性的，不是调参能修好的。</li>
+        </ol></div>
+      </div>
+
+      <h3>我给自己定的三条规矩</h3>
+      <div class="rules">
+        <div class="rule"><div class="rn">RULE 01</div><h4>事实必核</h4><p>数字、引文、人名、年份，一律自己再查一遍。</p></div>
+        <div class="rule"><div class="rn">RULE 02</div><h4>终稿必由我重写</h4><p>至少把每一句改成我愿意署名的样子。</p></div>
+        <div class="rule"><div class="rn">RULE 03</div><h4>用它挑战我的想法</h4><p>让它列反方观点、挑论证漏洞，别让它替我下结论。</p></div>
+      </div>
+
+      <div class="pull">它现在还不是"作者"，更像一台文字的概率引擎，加一面照出我到底想说什么的镜子。</div>
+      <p>它把"把话写顺"这件事变得便宜了，也就把"要说什么、为什么非说不可"衬得更贵。机器已经学会了语言的形状，人还得负责语言背后的重量。</p>
+      <p>——所以这篇文章我没有让它代笔。但我确实让它陪我改了三遍。</p>
+    </section>
+
+    <!-- ============ 07 参考文献 ============ -->
+    <section class="sec" id="refs">
+      <div class="sec-head">
+        <span class="sec-num">07 / REFERENCES</span>
+        <h2>参考文献</h2>
+        <p>分学术论文与公开报道两组，编号连续；正文以上标角标对应。格式按 GB/T 7714 简写，网络资料统一注明访问日期 2026-12-20。</p>
+      </div>
+
+      <div class="ref-group">
+        <h3>A. 学术论文与技术报告</h3>
+        <ol class="ref-list start">
+          <li id="ref1"><span class="rt">Vaswani A, Shazeer N, Parmar N, et al. Attention Is All You Need[C]</span><span class="rm">Advances in Neural Information Processing Systems (NIPS), 2017. — Transformer 与自注意力的原始论文，对应第 01 节。</span></li>
+          <li id="ref2"><span class="rt">Brown T B, Mann B, Ryder N, et al. Language Models are Few-Shot Learners[C]</span><span class="rm">NeurIPS, 2020. — GPT-3 与少样本生成，对应 1.3 预训练。</span></li>
+          <li id="ref3"><span class="rt">Ouyang L, Wu J, Jiang X, et al. Training Language Models to Follow Instructions with Human Feedback[C]</span><span class="rm">NeurIPS, 2022. — 指令微调与 RLHF，对应 1.3 后训练 / 对齐。</span></li>
+          <li id="ref4"><span class="rt">Holtzman A, Buys J, Du L, et al. The Curious Case of Neural Text Degeneration[C]</span><span class="rm">ICLR, 2020. — 为什么"总选最可能的词"反而写出重复平淡的文本，对应 1.4 温度与 top-p 采样。</span></li>
+          <li id="ref5"><span class="rt">Ji Z, Lee N, Frieske R, et al. Survey of Hallucination in Natural Language Generation[J]</span><span class="rm">ACM Computing Surveys, 2023. — 幻觉问题的综述，对应 1.3 末段与测试 C 的讨论。</span></li>
+        </ol>
+      </div>
+
+      <div class="ref-group">
+        <h3>B. 行业与媒体报道（案例年份依据）</h3>
+        <ol class="ref-list">
+          <li id="ref6"><span class="rt">机器人写稿，记者要哭晕在厕所？[N/OL]. 中国网财经, 2015-09-18</span><span class="rm">美联社自 2014 年夏与 Automated Insights / Wordsmith 合作撰写财报；腾讯 Dreamwriter 首稿背景。<a href="https://finance.china.com.cn/roll/20150918/3348046.shtml" target="_blank" rel="noopener">finance.china.com.cn</a> · 访问 2026-12-20</span></li>
+          <li id="ref7"><span class="rt">腾讯写作机器人（Dreamwriter）[EB/OL]. 腾讯百科</span><span class="rm">2015-09-10 首篇稿件《8月CPI涨2% 创12个月新高》，一分钟内生成；并说明其"按预先设定的结构写稿"、不能分析原因与影响。<a href="https://baike.weixin.qq.com/v106115357.htm" target="_blank" rel="noopener">baike.weixin.qq.com</a> · 访问 2026-12-20</span></li>
+          <li id="ref8"><span class="rt">"快笔小新"要抢记者饭碗[N/OL]. 新浪科技, 2015-11-16</span><span class="rm">新华社机器人写稿项目上线、定制发稿模板与"三步走"流程；亦记录《纽约时报》Blossomblot 等海外实践。<a href="https://tech.sina.com.cn/i/2015-11-16/doc-ifxksqku3067543.shtml" target="_blank" rel="noopener">tech.sina.com.cn</a> · 访问 2026-12-20</span></li>
+          <li id="ref9"><span class="rt">网络写手尴尬，日本人工智能已写出完整小说参赛[N/OL]. 人民网科技, 2016-03-25</span><span class="rm">第三届日经"星新一奖"：AI 参与创作的四篇小说部分通过初审；人类设定人物与大纲，AI 组合词句；评委"100 分打 60 分"。<a href="https://it.people.com.cn/n1/2016/0325/c1009-28225915.html" target="_blank" rel="noopener">it.people.com.cn</a> · 访问 2026-12-20</span></li>
+          <li id="ref10"><span class="rt">机器人写的小说入围日本文学奖 由人设定故事梗概[N/OL]. 中国新闻网 / 环球网, 2016-03</span><span class="rm">补充细节：名古屋大学佐藤理史关于评选标准的说明，松原仁关于"人类参与约八到九成"的表述。<a href="https://china.huanqiu.com/hot/2016-03/8770221.html" target="_blank" rel="noopener">china.huanqiu.com</a> · 访问 2026-12-20</span></li>
+          <li id="ref11"><span class="rt">比較視野下的機器新聞寫作研究[N/OL]. 人民网, 2020-01-08</span><span class="rm">梳理 2013—2016 年国外机器新闻写作的时间线（Wordsmith、Quakebot、NPR 人机写稿对比等）。<a href="http://media.people.com.cn/BIG5/n1/2020/0108/c431265-31539910.html" target="_blank" rel="noopener">media.people.com.cn</a> · 访问 2026-12-20</span></li>
+          <li id="ref12"><span class="rt">耿磊. 机器人写稿的现状与前景[N/OL]. 中宏网</span><span class="rm">国内写稿机器人谱系（Dreamwriter、快笔小新、DT稿王、xiaomingbot、小南）与"多为资讯类稿件"的判断。<a href="https://zhonghongwang.com/show-94-77771-1.html" target="_blank" rel="noopener">zhonghongwang.com</a> · 访问 2026-12-20</span></li>
+        </ol>
+      </div>
+
+      <div class="ref-group">
+        <h3>C. 补充检索到的真实中文综述（2026-12-21）</h3>
+        <ol class="ref-list">
+          <li id="ref13"><span class="rt">刘泽垣, 王鹏江, 宋晓斌, 等. 大语言模型的幻觉问题研究综述[J]. 软件学报, 2025, 36(3): 1152-1185</span><span class="rm">DOI: 10.13328/j.cnki.jos.007242；期刊该期目次可核对页码。系统梳理幻觉成因、评估与缓解方法，是测试 C 中那条虚构条目的真实对应物。<a href="https://www.jos.org.cn/jos/article/html/7242" target="_blank" rel="noopener">jos.org.cn</a> · 访问 2026-12-21</span></li>
+          <li id="ref14"><span class="rt">李新月, 练靖雯, 朱庆华, 等. 迈向可信人工智能：社会技术系统视角下生成式AI幻觉研究综述[J]. 情报理论与实践, 2026</span><span class="rm">从社会技术系统视角讨论幻觉的生成与治理；题名与虚构条目中的"情报杂志"相近但并非同一篇。<a href="http://www.itapress.cn/CN/10.16353/j.cnki.1000-7490.2026.08.021" target="_blank" rel="noopener">itapress.cn</a> · 访问 2026-12-21</span></li>
+          <li id="ref15"><span class="rt">何金骍, 王洪俊. 大语言模型幻觉研究综述[J]. 人工智能与机器人研究, 2026, 15(1): 156-167</span><span class="rm">DOI: 10.12677/AIRR.2026.151016；涵盖定义、分类体系、成因与检索增强等缓解方法。<a href="https://pdf.hanspub.org/airr_2610744.pdf" target="_blank" rel="noopener">pdf.hanspub.org</a> · 访问 2026-12-21</span></li>
+        </ol>
+      </div>
+
+      <div class="ref-legend">
+        <strong>说明</strong>：A 组为可检索到原文的经典论文与技术报告，用于支撑原理部分的概念；B 组为公开媒体报道，用于核对应用案例的时间、机构与表述，属"资料线索"而非逐条学术引用；C 组为 2026-12-21 补充检索到的真实中文综述，用于替换测试 C 中那条虚构条目，并支撑 03 节的补充核查。测试 C 中出现的"情报杂志 2022, 41(8)"条目经精确检索确认不存在，已从列表中删除，仅作为幻觉测试记录保留。文中未标注的任何数据、引文均不视为已核实事实。
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div><p class="q">"机器已经学会了语言的形状，人还得负责语言背后的重量。"</p><p class="f">人工智能课程作业 · 研究文章展示站 · v0.7 · 2026-12-21 · 转载请保留作者署名</p></div>
+    <a class="btn-ghost" href="#intro">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="app.js"></script>
+</body>
+</html>
