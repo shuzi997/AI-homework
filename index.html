@@ -351,6 +351,252 @@ body::before{
   body::before,.svg-sprite,.hero-deco,.footer-deco,.sec-flower{display:none!important}
 }
 
+/* ---------- 重点板块：核心应用场景与优势（重点） ---------- */
+.focus{position:relative;margin:8px 0 10px;padding:32px 34px 34px;border-radius:20px;overflow:hidden;
+  background:linear-gradient(152deg,#edf6e6 0%,#f8fcf3 48%,#eef5e7 100%);
+  border:1px solid #d5e7c6;box-shadow:0 16px 42px rgba(70,100,55,.11)}
+.focus::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--brand),var(--brand-2))}
+.focus::after{content:"";position:absolute;right:-80px;top:-90px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(138,169,111,.20),transparent 70%);pointer-events:none}
+.focus > *{position:relative}
+.focus-head{margin-bottom:6px}
+.focus-badge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.1em;
+  color:#fff;background:var(--brand-deep);padding:6px 14px;border-radius:100px;box-shadow:0 5px 14px rgba(59,90,49,.2)}
+.focus-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--brand);font-weight:700;margin-left:12px}
+.focus h2{font-size:clamp(27px,3.9vw,36px);line-height:1.3;letter-spacing:-.02em;margin:14px 0 12px;font-weight:700;color:var(--brand-deep)}
+.focus-intro{margin:0 0 8px;font-size:15px;color:var(--ink-2);max-width:730px}
+.focus h3{font-size:19.5px;color:var(--brand-deep);margin:34px 0 14px;font-weight:700}
+.focus p{margin:0 0 1.15em}
+.focus-tagline{display:inline-block;font-size:12.5px;color:var(--brand-deep);background:var(--brand-soft);
+  border:1px solid #d5e7c6;border-radius:100px;padding:4px 12px;margin:0 0 18px}
+
+.fkv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:18px 0 4px}
+.fkv-item{background:rgba(255,255,255,.82);border:1px solid #dceacd;border-radius:12px;padding:15px 17px}
+.fkv-k{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:7px}
+.fkv-item p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.8}
+.out-list{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.out-list li{font-size:12.5px;color:var(--brand-deep);background:var(--surface);border:1px solid #d5e7c6;
+  border-radius:100px;padding:5px 12px}
+
+.flow{display:flex;align-items:stretch;gap:10px;margin:20px 0 6px;flex-wrap:wrap}
+.flow-step{flex:1 1 190px;background:rgba(255,255,255,.86);border:1px solid #dceacd;border-radius:12px;padding:16px 17px}
+.flow-step .fn{font-family:var(--mono);font-size:11.5px;color:var(--brand);font-weight:700}
+.flow-step h4{margin:7px 0 6px;font-size:14.5px;font-weight:700}
+.flow-step p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.8}
+.flow-arrow{display:grid;place-items:center;flex:0 0 26px;color:var(--brand);font-size:21px;font-weight:700}
+
+.adv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 4px}
+.adv-card{position:relative;background:var(--surface);border:1px solid #dceacd;border-radius:13px;padding:18px 20px 17px;box-shadow:var(--shadow)}
+.adv-n{position:absolute;right:16px;top:10px;font-family:var(--mono);font-size:30px;font-weight:700;color:#e3f0d6;line-height:1}
+.adv-card h4{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--brand-deep)}
+.adv-card p{margin:0 0 10px;font-size:13px;color:var(--ink-2);line-height:1.85}
+.adv-key{font-size:12px;color:var(--brand);border-top:1px dashed var(--line);padding-top:9px}
+.risk-note{background:var(--amber-soft);border:1px solid #efe0bd;border-left:3px solid #d8b46a;
+  border-radius:0 12px 12px 0;padding:16px 20px;margin:18px 0 4px;font-size:13.5px;line-height:1.85;color:#6b5227}
+.risk-note .rn{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:8px}
+.risk-note ul{margin:0;padding-left:1.2em}
+.risk-note li{margin-bottom:5px}
+
+/* ---------- 重点板块目录高亮 ---------- */
+.toc a.hot{color:var(--brand-deep);font-weight:700;background:linear-gradient(90deg,var(--brand-soft),transparent)}
+.toc a.hot::before{content:"★ ";color:var(--brand)}
+
+@media (max-width:700px){
+  .focus{padding:24px 18px 26px;border-radius:16px}
+  .focus h3{font-size:18px}
+  .adv,.fkv-grid{grid-template-columns:1fr}
+  .flow{flex-direction:column}
+  .flow-arrow{transform:rotate(90deg);flex:0 0 22px}
+}
+@media print{
+  .focus{background:#fff;border:1px solid var(--line);box-shadow:none}
+  .focus::after,.flow-arrow{display:none}
+  .adv-card,.fkv-item,.flow-step{box-shadow:none;break-inside:avoid}
+}
+
+
+/* ---------- 多平台电商文案人机协同工作台（v2 · 纯前端规则/模板模拟） ---------- */
+.wb{margin:18px 0 6px;background:var(--surface);border:1px solid #d5e7c6;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.wb-head{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:15px 20px;background:linear-gradient(100deg,var(--brand-soft),#f6fbf0);border-bottom:1px solid #d5e7c6}
+.wb-logo{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.02em}
+.wb-head h4{margin:0;font-size:16px;font-weight:700;color:var(--brand-deep)}
+.wb-head .hint{font-size:12px;color:var(--ink-2);margin-left:auto}
+
+/* 步骤条 */
+.wb-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 22px;padding:0;list-style:none}
+.wb-step{position:relative;text-align:center;padding:0 6px;cursor:pointer}
+.wb-step::after{content:"";position:absolute;top:15px;left:calc(50% + 20px);right:calc(-50% + 20px);height:2px;background:var(--line)}
+.wb-step:last-child::after{display:none}
+.wb-sn{position:relative;z-index:1;width:32px;height:32px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--line);color:var(--ink-3);font-family:var(--mono);font-size:12px;font-weight:700;transition:all .2s ease}
+.wb-st{font-size:13px;font-weight:650;color:var(--ink-3);line-height:1.4}
+.wb-sd{font-size:11px;color:var(--ink-3);line-height:1.5;margin-top:2px}
+.wb-step.done .wb-sn{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand)}
+.wb-step.done .wb-st{color:var(--ink-2)}
+.wb-step.done::after{background:var(--brand-2)}
+.wb-step.active .wb-sn{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 5px rgba(87,123,69,.12)}
+.wb-step.active .wb-st{color:var(--brand-deep);font-weight:700}
+.wb-step.active .wb-sd{color:var(--brand)}
+.wb-step:hover .wb-st{color:var(--brand)}
+
+.wb-pane{display:none}
+.wb-pane.active{display:block;animation:wbIn .28s ease}
+@keyframes wbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wb-pane-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.wb-pane-h h5{margin:0;font-size:17px;font-weight:700;color:var(--brand-deep)}
+.wb-ph-k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--brand);font-weight:700}
+.wb .wb-pane-desc{font-size:13px;color:var(--ink-2);margin:0 0 18px;line-height:1.8}
+.wb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wb-field label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.wb-input{width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;outline:none}
+.wb-input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(138,169,111,.17);background:#fff}
+.wb .wb-hint{font-size:11.5px;color:var(--ink-3);margin:5px 0 0;line-height:1.6}
+.wb-sec-t{font-size:12.5px;font-weight:700;color:var(--ink-2);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.wb-sec-t::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--brand-2)}
+
+/* 预设案例 */
+.wb-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.wb-preset{text-align:left;font:inherit;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:11px 12px;cursor:pointer;transition:all .18s ease}
+.wb-preset:hover{border-color:var(--brand-2);background:var(--brand-soft);transform:translateY(-2px)}
+.wb-preset.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 2px rgba(87,123,69,.1)}
+.wb-preset b{display:block;font-size:13px;color:var(--ink);font-weight:700}
+.wb-preset span{display:block;font-size:11px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+
+/* 温度滑块与风格策略 */
+.wb-temp-box{background:linear-gradient(140deg,#f2f8ec,#fbfdf8);border:1px solid #dceacd;border-radius:14px;padding:18px 20px}
+.wb-temp-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.wb-temp-badge{font-size:12px;font-weight:700;color:#fff;background:var(--brand);padding:4px 12px;border-radius:100px}
+.wb-tn{font-size:13px;color:var(--ink-2)}
+.wb-range-wrap{display:flex;align-items:center;gap:14px}
+.wb-range{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:100px;background:linear-gradient(90deg,#c9dcc0,var(--brand-2),#d9b46a);outline:none}
+.wb-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 2px 8px rgba(60,90,45,.25);cursor:pointer}
+.wb-range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--brand);cursor:pointer}
+.wb-temp-labels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}
+.wb-temp-labels span{font-size:12px;color:var(--ink-3)}
+.wb-temp-labels span.on{color:var(--brand-deep);font-weight:700}
+.wb-strategy{margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wb-strategy div{background:rgba(255,255,255,.8);border:1px solid #e3eeda;border-radius:9px;padding:9px 11px}
+.wb-strategy dt{font-size:11px;color:var(--ink-3);font-weight:600;margin-bottom:3px}
+.wb-strategy dd{margin:0;font-size:12px;color:var(--ink-2);line-height:1.6}
+
+/* 按钮 */
+.wb-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 0;padding-top:16px;border-top:1px dashed var(--line)}
+.wb-btn{font:inherit;font-size:13.5px;font-weight:650;color:#fff;border:0;border-radius:10px;padding:10px 20px;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 16px rgba(87,123,69,.2)}
+.wb-btn:hover{filter:brightness(1.06)}
+.wb-btn:active{transform:translateY(1px)}
+.wb-btn.ghost{background:var(--surface);color:var(--ink-2);border:1px solid var(--line);box-shadow:none;font-weight:500}
+.wb-btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
+.wb-btn.sm{font-size:12px;padding:7px 13px;border-radius:8px;box-shadow:none}
+.wb-status{font-size:12px;color:var(--ink-3);margin-left:auto}
+.wb-warn-inline{font-size:12.5px;color:var(--amber);background:var(--amber-soft);border:1px solid #efe0bd;border-radius:9px;padding:9px 13px;margin:0 0 14px}
+.wb-warn-inline:empty{display:none}
+
+/* 矩阵卡片 */
+.wb-stat{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.wb-stat span{font-size:12px;color:var(--brand-deep);background:var(--brand-soft);border:1px solid #d8e8ca;border-radius:100px;padding:4px 11px}
+.wb-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wb-pcard{background:var(--surface);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
+.wb-pcard.wide{grid-column:1 / -1}
+.wb-pc-head{display:flex;align-items:center;gap:9px;padding:11px 15px;background:var(--surface-2);border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.wb-pc-ic{width:24px;height:24px;border-radius:7px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700}
+.wb-pc-head b{font-size:13.5px;color:var(--ink);font-weight:700}
+.wb-pc-tag{font-size:11px;color:var(--ink-3);margin-left:auto}
+.wb-pc-body{padding:14px 16px;font-size:13px;line-height:1.9;color:var(--ink);flex:1;white-space:pre-wrap;word-break:break-word}
+.wb-pc-foot{padding:9px 15px;border-top:1px dashed var(--line-2);font-size:11.5px;color:var(--ink-3)}
+.wb-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.wb-table th,.wb-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.wb-table th{color:var(--ink-3);font-weight:700;font-size:11.5px;background:var(--surface-2)}
+.wb-table tr:last-child td{border-bottom:none}
+.wb-table td:first-child{font-weight:650;white-space:nowrap;color:var(--brand-deep)}
+
+/* 体检与评分 */
+.wb-audit-sum{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:var(--brand-soft);border:1px solid #d8e8ca;border-radius:12px;padding:13px 16px;margin-bottom:16px}
+.wb-as-n{font-size:12px;color:var(--brand-deep);font-weight:650}
+.wb-as-num{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--brand);margin-right:3px}
+.wb-as-tip{font-size:12px;color:var(--ink-2);margin-left:auto}
+.wb-scorebar{display:flex;gap:6px;flex-wrap:wrap}
+.wb-score{font-size:11.5px;font-weight:650;border-radius:100px;padding:3px 9px;white-space:nowrap}
+.wb-score.g{background:var(--ok-soft);color:#2f6b41;border:1px solid #cfe6d4}
+.wb-score.m{background:var(--amber-soft);color:#8a6323;border:1px solid #efe0bd}
+.wb-score.b{background:var(--del-soft);color:#a33c33;border:1px solid #f2d3cf}
+.wb-audit-item{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px;background:var(--surface)}
+.wb-ai-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.wb-ai-top b{font-size:13.5px;margin-right:3px}
+.wb-ai-adv{font-size:12px;color:var(--ink-2);background:var(--surface-2);border-left:3px solid var(--brand-2);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0 0;line-height:1.75}
+.wb-issue{border:1px solid #efe0bd;background:var(--amber-soft);border-radius:10px;padding:11px 13px;margin-top:9px}
+.wb-issue.ok{background:var(--ok-soft);border-color:#cfe6d4}
+.wb-is-tx{font-size:12.8px;line-height:1.85;color:var(--ink)}
+.wb-hit{background:#f8dfb6;color:#8a5413;border-radius:4px;padding:0 3px;font-weight:700}
+.wb-is-cat{display:inline-block;font-size:11px;color:#8a6323;background:#fbf1dd;border:1px solid #efe0bd;border-radius:100px;padding:2px 8px;margin:0 6px 6px 0}
+.wb-is-fix{font-size:11.8px;color:var(--ink-2);margin:4px 0 8px;line-height:1.7}
+.wb-is-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wb-mini{font:inherit;font-size:11.5px;padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.wb-mini:hover{border-color:var(--brand);color:var(--brand)}
+.wb-mini.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.wb-mini.on{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand-deep);font-weight:700}
+
+/* 对比面板与人机贡献 */
+.wb-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.wb-cp-col{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.wb-cp-h{padding:9px 14px;font-size:12.5px;font-weight:700;background:var(--surface-2);border-bottom:1px solid var(--line-2);color:var(--ink-2)}
+.wb-cp-h.h{color:var(--brand-deep);background:var(--brand-soft);border-bottom-color:#d8e8ca}
+.wb-cp-b{padding:12px 14px;font-size:12.5px;line-height:1.9;color:var(--ink-2);white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto}
+.wb-cp-p{margin:0 0 10px}
+.wb-cp-p b{display:block;font-size:11px;color:var(--ink-3);margin-bottom:3px}
+.wb-contrib{margin-top:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.wb-contrib-h{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-bottom:9px;gap:10px;flex-wrap:wrap}
+.wb-contrib-bar{display:flex;height:14px;border-radius:100px;overflow:hidden;background:var(--line)}
+.wb-contrib-bar i{display:block;height:100%;font-style:normal;transition:width .3s ease}
+.wb-contrib-bar .m{background:var(--brand-2)}
+.wb-contrib-bar .h{background:#d9a94f}
+.wb .wb-contrib-note{font-size:11.5px;color:var(--ink-3);margin:8px 0 0;line-height:1.7}
+
+/* 导出 */
+.wb-export-list{display:grid;gap:10px}
+.wb-ex-item{border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:var(--surface-2)}
+.wb-ex-item b{display:block;font-size:12.5px;color:var(--brand-deep);margin-bottom:6px}
+.wb-ex-item p{margin:0;font-size:12.8px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.wb-log{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:11px;padding:4px 15px;background:var(--surface)}
+.wb-log li{font-size:12.5px;color:var(--ink-2);border-bottom:1px dashed var(--line);padding:8px 0;line-height:1.75}
+.wb-log li:last-child{border-bottom:none}
+.wb-lg-t{font-family:var(--mono);font-size:11px;color:var(--brand);margin-right:8px}
+
+/* 可解释性与可选 API */
+.wb-explain{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-top:20px;font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+.wb-explain b{color:var(--brand-deep)}
+.wb-explain ul{margin:8px 0 0;padding-left:1.2em}
+.wb-explain li{margin-bottom:5px}
+.wb-api{margin-top:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);overflow:hidden}
+.wb-api summary{cursor:pointer;padding:12px 16px;font-size:13px;font-weight:650;color:var(--ink-2);list-style:none;display:flex;align-items:center;gap:9px}
+.wb-api summary::-webkit-details-marker{display:none}
+.wb-api summary::before{content:"▸";color:var(--brand);font-size:14px;transition:transform .2s}
+.wb-api[open] summary::before{transform:rotate(90deg)}
+.wb-api summary:hover{background:var(--surface-2);color:var(--brand)}
+.wb-api-in{padding:4px 16px 16px;border-top:1px dashed var(--line)}
+.wb-api-in .wb-grid{margin-top:12px}
+.wb-check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);padding:10px 0}
+.wb-check input{width:16px;height:16px;accent-color:var(--brand)}
+.wb-api-out{font-size:12px;line-height:1.8;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-top:12px;white-space:pre-wrap;word-break:break-word}
+.wb-api-out:empty{display:none}
+
+@media (max-width:700px){
+  .wb-body{padding:16px}
+  .wb-grid,.wb-matrix,.wb-compare,.wb-strategy{grid-template-columns:1fr}
+  .wb-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wb-pcard.wide{grid-column:auto}
+  .wb-step .wb-sd{display:none}
+  .wb-step .wb-st{font-size:11.5px}
+  .wb-step .wb-sn{width:28px;height:28px;font-size:11px}
+  .wb-step::after{top:13px;left:calc(50% + 17px);right:calc(-50% + 17px)}
+  .wb-status,.wb-as-tip{margin-left:0;width:100%}
+  .wb-cp-b{max-height:none}
+  .wb-ai-top .wb-pc-tag{margin-left:0;width:100%}
+}
+@media print{
+  .wb-steps,.wb-actions,.wb-api,.wb-mini,.wb-btn{display:none!important}
+  .wb,.wb-pcard,.wb-audit-item,.wb-ex-item{box-shadow:none;break-inside:avoid}
+  .wb-pane:not(.active){display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -408,6 +654,8 @@ body::before{
     <h5>Contents / 目录</h5>
     <ul class="toc">
       <li><a href="#intro">00 · 引子与摘要</a></li>
+      <li><a class="hot" href="#focus">核心应用场景与优势（重点）</a></li>
+      <li><a class="sub" href="#demo">多平台电商文案协同工作台</a></li>
       <li><a href="#part1">01 · 生成原理</a></li>
       <li><a class="sub" href="#s11">1.1 猜下一个词</a></li>
       <li><a class="sub" href="#s12">1.2 自注意力</a></li>
@@ -504,6 +752,192 @@ body::before{
     <section class="sec lead" id="introText">
       <p>我没有让它替我写这篇文章。我只是在卡住的时候让它给了三个开头，其中两个被我删掉，剩下那个也被我重写了一遍。这件事本身就挺能说明"机器作家"眼下的处境：它足够好用，好用到你会想请它帮忙；但还没好到你可以把名字签在它给的东西上。</p>
       <p>这篇文章想弄清三个问题。第一，一个大模型到底是怎么"写"出字来的——尽量不用公式，只用能想象的画面。第二，它已经在哪些真实的场景里当"作家"，各自做到了哪一步、卡在哪里。第三，是我自己用过之后的判断：它改变了写作的哪一部分，又没有改变哪一部分。</p>
+    </section>
+
+    <!-- ============ 重点板块：核心应用场景与优势（重点） ============ -->
+    <section class="sec" id="focus">
+      <div class="focus">
+        <div class="focus-head">
+          <span class="focus-badge">★ 重点板块 / HIGHLIGHT</span>
+          <span class="focus-kicker">00+ / FOCUS</span>
+        </div>
+        <h2>核心应用场景与优势（重点）</h2>
+        <p class="focus-intro">如果把"机器作家"从概念落到一门具体的活儿，最典型、也最能看清人机分工的，就是电商与社交媒体的文案生成。这一节把场景、流程、优势、风险和一个可以亲手试的工作台放在一起，作为全文的速览版。</p>
+        <span class="focus-tagline">一句话：机器负责批量出稿，人负责定调、挑选、把关</span>
+
+        <h3>1. 应用场景：电商与社交媒体文案生成</h3>
+        <p>一个上架几百个 SKU 的网店、一个每天要发数条种草笔记的品牌运营、一个同时管着小红书和短视频账号的小团队，其实都在做同一件事：<strong>把商品参数变成能让人停下来读的文字</strong>。这类文字有明确的约束（卖点、人群、平台调性、字数），又要高频、批量、反复改版，恰好落在模型最擅长的区间里。</p>
+        <div class="fkv-grid">
+          <div class="fkv-item"><span class="fkv-k">谁在用</span><p>电商运营、中小卖家、品牌内容团队、社媒代运营、直播与短视频编导。</p></div>
+          <div class="fkv-item"><span class="fkv-k">痛点是什么</span><p>SKU 多、上新快、平台调性各不相同；逐条手写来不及，赶工又容易把所有商品写成同一个语气。</p></div>
+          <div class="fkv-item"><span class="fkv-k">输入什么</span><p>商品名、卖点关键词、目标人群、平台风格，外加字数、禁用词、必须出现的信息等约束。</p></div>
+          <div class="fkv-item"><span class="fkv-k">输出什么</span><p>同一组输入下多个版本的草稿：商品标题与卖点、种草笔记、口播稿、社媒短文，各有不同语气与角度。</p></div>
+          <div class="fkv-item"><span class="fkv-k">人负责什么</span><p>定品牌调性、挑最好用的一版、改掉错处，再核验参数与功效、过广告法合规，最后署名发布。</p></div>
+        </div>
+        <p style="margin-top:16px">典型产出物可以用四类概括：</p>
+        <ul class="out-list">
+          <li>网店商品标题</li><li>卖点短句 / 详情页要点</li><li>小红书种草文案</li><li>短视频口播稿</li>
+        </ul>
+
+        <h3>2. 应用流程：从关键词到可发布文案</h3>
+        <p>流程不复杂，但每一步的责任归属很清楚——机器只占中间那一步。</p>
+        <div class="flow">
+          <div class="flow-step"><div class="fn">STEP 01 · 人</div><h4>输入四要素</h4><p>商品名 + 卖点关键词 + 目标人群 + 平台风格，必要时再加字数与禁用词。</p></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><div class="fn">STEP 02 · 机器</div><h4>生成多版本文案</h4><p>同一输入秒级产出 3–10 版，切换语气、角度、长度与平台口吻。</p></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><div class="fn">STEP 03 · 人</div><h4>挑选、修改、合规把关</h4><p>定调、择优、改错，核对参数与功效，去掉绝对化用语后签发。</p></div>
+        </div>
+        <p style="margin-top:14px">第三步不能省：模型给的是"候选"，不是"成品"。下面工作台的风险提示就是为了把这一步可视化。</p>
+
+        <h3>3. 核心优势（重点展开 4 点）</h3>
+        <div class="adv">
+          <div class="adv-card"><span class="adv-n">01</span><h4>效率高、速度快</h4><p>从"打开空白文档憋第一句"变成"在几版候选里挑一句"，成稿时间由小时级压到秒级。大促要临时改几百条标题、换个语气重发一遍，对人是加班，对模型只是一次批量任务；把最耗时的起稿环节拿掉，人就能把精力放在判断上。</p><div class="adv-key">关键词：秒级出稿 · 批量改版 · 消灭空白页</div></div>
+          <div class="adv-card"><span class="adv-n">02</span><h4>成本低，可覆盖大量长尾商品</h4><p>过去只有爆款才配得上人工写文案，大量长尾 SKU 只能用干巴巴的参数表凑数。生成一版基础文案的边际成本接近于零，于是"每个商品都有一段像样的介绍"第一次变得划算，中小卖家也用得起过去只有大团队才有的文案产能。</p><div class="adv-key">关键词：边际成本低 · 长尾覆盖 · 产能普惠</div></div>
+          <div class="adv-card"><span class="adv-n">03</span><h4>多平台多风格一键适配</h4><p>同一组卖点，可以切成淘宝式的关键词标题、小红书式的口语种草、短视频的前三秒口播、朋友圈的一句短文案。模型负责换语气、换长度、换叙述角度，也便于做 A/B 测试和跨语种本地化；人只需确认调性有没有跑偏，不必为每个平台重写一遍。</p><div class="adv-key">关键词：一键多版 · 语气切换 · A/B 测试</div></div>
+          <div class="adv-card"><span class="adv-n">04</span><h4>人机分工：从"从头写"到"定调、挑选、把关"</h4><p>最实质的变化不是写得更快，而是人的位置后移了：不再逐字生产，而是先定标准（什么算好、什么不能说），再从候选中挑、改，最后为真实性和合规负责。写作从一门"手艺"变成一道"工序"，人的价值落在品味、判断与责任上。</p><div class="adv-key">关键词：定调 · 挑选 · 把关 · 责任在人</div></div>
+        </div>
+
+        <h3>4. 简短风险边界</h3>
+        <div class="risk-note">
+          <span class="rn">RISK BOUNDARY / 风险边界</span>
+          <ul>
+            <li><strong>同质化</strong>：批量生成容易趋同，"AI 味"和千篇一律会让平台与读者都疲劳，需要人工注入具体细节。</li>
+            <li><strong>参数幻觉</strong>：容量、材质、功效、认证可能被编得煞有介事，所有数字与承诺必须对照商品实际信息核验。</li>
+            <li><strong>广告法合规</strong>："最／第一／100%／国家级"等绝对化或极限用语、医疗与功效宣称，必须由人工逐条检查后再发布。</li>
+          </ul>
+        </div>
+
+        <h3>5. 配套工作台：多平台电商文案人机协同工作台</h3>
+        <p>下面这个工作台是<strong>纯前端、可离线运行</strong>的完整演示：按「输入与定调 → 多平台矩阵 → 风险体检与去 AI 味 → 定稿导出」四步走完一遍人机协同流程。它用规则与模板模拟生成，不联网、不调用任何模型，直接双击打开 <code style="font-family:var(--mono);font-size:12.5px">index.html</code> 也能用；页面底部另有一个默认收起、默认留空的「可选接入真实大模型 API」入口，填不填都不影响完整使用。</p>
+
+        <div class="wb" id="demo">
+          <div class="wb-head">
+            <span class="wb-logo">MW</span>
+            <h4>多平台电商文案人机协同工作台</h4>
+            <span class="hint">本地运行 · 无网络请求 · 规则/模板模拟</span>
+          </div>
+          <div class="wb-body">
+
+            <ol class="wb-steps" id="wbSteps">
+              <li class="wb-step active" data-step="1"><div class="wb-sn">1</div><div class="wb-st">商品输入与风格定调</div><div class="wb-sd">谁用 · 卖什么 · 什么语气</div></li>
+              <li class="wb-step" data-step="2"><div class="wb-sn">2</div><div class="wb-st">多平台矩阵生成</div><div class="wb-sd">5 个平台一次出稿</div></li>
+              <li class="wb-step" data-step="3"><div class="wb-sn">3</div><div class="wb-st">风险体检与去 AI 味</div><div class="wb-sd">评分 · 处置 · 对比</div></li>
+              <li class="wb-step" data-step="4"><div class="wb-sn">4</div><div class="wb-st">定稿与导出</div><div class="wb-sd">发布包 · 修改记录</div></li>
+            </ol>
+            <div class="wb-warn-inline" id="wbToast"></div>
+
+            <!-- STEP 1 -->
+            <div class="wb-pane active" id="wbPane1">
+              <div class="wb-pane-h"><span class="wb-ph-k">STEP 01 / BRIEF</span><h5>商品输入与风格定调</h5></div>
+              <p class="wb-pane-desc">先填三项事实信息，再定「温度」——温度决定句式、人称、emoji 密度和用词倾向，属于人的判断，不由机器替你决定。</p>
+              <div class="wb-grid">
+                <div class="wb-field"><label for="wbName">商品名</label><input class="wb-input" id="wbName" type="text" value="轻量保温杯" placeholder="例如：轻量保温杯"><p class="wb-hint">要写的主角，会进入全部 5 个平台文案</p></div>
+                <div class="wb-field"><label for="wbSell">卖点关键词</label><input class="wb-input" id="wbSell" type="text" value="保温持久, 一键开盖, 轻量便携" placeholder="用逗号或顿号分隔"><p class="wb-hint">建议 2–4 个，逗号 / 顿号 / 空格均可分隔</p></div>
+                <div class="wb-field"><label for="wbAud">目标人群</label><input class="wb-input" id="wbAud" type="text" value="通勤上班族" placeholder="例如：通勤上班族"><p class="wb-hint">决定称呼、场景与口吻</p></div>
+              </div>
+
+              <div class="wb-sec-t">一键填入预设案例</div>
+              <div class="wb-presets" id="wbPresets">
+                <button class="wb-preset on" type="button" data-name="轻量保温杯" data-sell="保温持久, 一键开盖, 轻量便携" data-aud="通勤上班族" data-temp="1"><b>轻量保温杯</b><span>日用通勤 · 中温种草</span></button>
+                <button class="wb-preset" type="button" data-name="降噪耳机" data-sell="主动降噪, 40小时续航, 佩戴轻盈" data-aud="地铁通勤族" data-temp="0"><b>降噪耳机</b><span>参数向 · 低温稳重</span></button>
+                <button class="wb-preset" type="button" data-name="助眠香薰" data-sell="淡淡木质调, 定时熄灭, 静音" data-aud="睡前易醒人群" data-temp="1"><b>助眠香薰</b><span>氛围向 · 中温种草</span></button>
+                <button class="wb-preset" type="button" data-name="考研资料" data-sell="高频考点, 真题分类, 便携装订" data-aud="备考学生" data-temp="2"><b>考研资料</b><span>社媒向 · 高温网感</span></button>
+              </div>
+
+              <div class="wb-sec-t">温度 / 风格滑块</div>
+              <div class="wb-temp-box">
+                <div class="wb-temp-top"><span class="wb-temp-badge" id="wbTempBadge">中温种草</span><span class="wb-tn" id="wbTempDesc">第一人称、生活场景、少量 emoji</span></div>
+                <div class="wb-range-wrap"><span style="font-size:11.5px;color:var(--ink-3)">稳重</span><input class="wb-range" id="wbTemp" type="range" min="0" max="2" step="1" value="1" aria-label="温度风格"><span style="font-size:11.5px;color:var(--ink-3)">网感</span></div>
+                <div class="wb-temp-labels"><span>低温稳重</span><span class="on">中温种草</span><span>高温网感</span></div>
+                <dl class="wb-strategy" id="wbStrategy"></dl>
+              </div>
+
+              <div class="wb-actions">
+                <button class="wb-btn" id="wbGen" type="button">生成矩阵并进入 Step2 →</button>
+                <button class="wb-btn ghost sm" id="wbReset" type="button">恢复示例</button>
+                <span class="wb-status" id="wbStatus1">生成后可随时回到本步调温度重新出稿</span>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="wb-pane" id="wbPane2">
+              <div class="wb-pane-h"><span class="wb-ph-k">STEP 02 / MATRIX</span><h5>多平台矩阵生成</h5></div>
+              <p class="wb-pane-desc">一次生成 5 个平台的机器初稿。回到 Step1 调整温度再生成，语气、人称、emoji 密度与用词都会明显不同。</p>
+              <div class="wb-stat" id="wbStat"></div>
+              <div class="wb-matrix" id="wbMatrix"></div>
+              <div class="wb-actions">
+                <button class="wb-btn ghost sm" data-go="1" type="button">← 上一步</button>
+                <button class="wb-btn ghost sm" id="wbRegen" type="button">重新生成</button>
+                <button class="wb-btn" data-go="3" type="button">下一步：风险体检 →</button>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="wb-pane" id="wbPane3">
+              <div class="wb-pane-h"><span class="wb-ph-k">STEP 03 / AUDIT</span><h5>风险体检与去 AI 味</h5></div>
+              <p class="wb-pane-desc">逐句扫描广告法绝对化用语与医疗功效宣称，给出合规 / 自然度 / 信息密度三项评分。点击「采纳 / 删除 / 替换」逐句处置，下方对比面板与人机贡献比例实时更新。</p>
+              <div class="wb-audit-sum" id="wbAuditSum"></div>
+              <div id="wbAuditList"></div>
+              <div class="wb-actions" style="margin-top:14px">
+                <button class="wb-btn ghost sm" id="wbDeAI" type="button">一键去 AI 味</button>
+                <button class="wb-btn ghost sm" id="wbFixAll" type="button">一键替换所有风险词</button>
+                <span class="wb-status" id="wbContribMini"></span>
+              </div>
+              <div class="wb-compare" id="wbCompare"></div>
+              <div class="wb-contrib" id="wbContrib"></div>
+              <div class="wb-actions">
+                <button class="wb-btn ghost sm" data-go="2" type="button">← 上一步</button>
+                <button class="wb-btn" data-go="4" type="button">下一步：定稿与导出 →</button>
+              </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="wb-pane" id="wbPane4">
+              <div class="wb-pane-h"><span class="wb-ph-k">STEP 04 / DELIVER</span><h5>定稿与导出</h5></div>
+              <p class="wb-pane-desc">汇总 5 个平台的人工定稿与修改记录，一键复制或下载纯文本发布包，可直接交给运营同学。</p>
+              <div class="wb-stat" id="wbExportStat"></div>
+              <div class="wb-export-list" id="wbExportList"></div>
+              <div class="wb-sec-t">修改记录</div>
+              <ul class="wb-log" id="wbLog"></ul>
+              <div class="wb-actions">
+                <button class="wb-btn" id="wbCopy" type="button">复制发布包</button>
+                <button class="wb-btn ghost" id="wbDownload" type="button">导出 .txt 发布包</button>
+                <button class="wb-btn ghost sm" data-go="3" type="button">← 上一步</button>
+              </div>
+            </div>
+
+            <div class="wb-explain">
+              <b>可解释性说明 · 这是怎么"生成"的</b>
+              <ul>
+                <li>本工作台不调用任何模型：文案由<strong>前端模板 + 规则拼装</strong>，温度滑块只切换句式库、人称、emoji 密度与用词倾向，上方策略表实时展示当前配置。</li>
+                <li>风险体检是<strong>词表 + 句子切分</strong>：只匹配确切的绝对化 / 极限 / 功效词，并对"最近 / 最后 / 最终"做位置级白名单，因此这些日常词不会被误判。</li>
+                <li>三项评分按<strong>未处置风险句数、套话数、信息要素数</strong>计算；人机贡献比例按被人工处理（删除 / 替换 / 采纳确认）的句子占比估算，用于展示分工，不代表真实工时。</li>
+                <li>所有数据只存在于当前页面内存，刷新即清空；参数、功效与资质仍需人工核验后发布。</li>
+              </ul>
+              <div class="wb-sec-t" style="margin-top:14px">当前风格策略</div>
+              <dl class="wb-strategy" id="wbStrategy2"></dl>
+            </div>
+
+            <details class="wb-api" id="wbApi">
+              <summary>可选接入真实大模型 API（OpenAI 兼容）· 默认留空、不联网也能完整使用</summary>
+              <div class="wb-api-in">
+                <p class="wb-hint" style="margin-top:12px">留空即完全离线使用上方工作台。只有你填写以下三项、勾选启用并主动点击按钮时，浏览器才会向该地址发起一次请求；密钥仅存在于当前页面内存，不会写入文件、不会自动发送。返回内容只做预览，不会自动覆盖矩阵。</p>
+                <div class="wb-grid">
+                  <div class="wb-field"><label for="wbApiUrl">Base URL（OpenAI 兼容）</label><input class="wb-input" id="wbApiUrl" type="text" placeholder="https://api.example.com/v1" autocomplete="off"></div>
+                  <div class="wb-field"><label for="wbApiKey">API Key</label><input class="wb-input" id="wbApiKey" type="password" placeholder="留空即可，不联网" autocomplete="off"></div>
+                  <div class="wb-field"><label for="wbApiModel">模型名</label><input class="wb-input" id="wbApiModel" type="text" placeholder="例如 gpt-4o-mini" autocomplete="off"></div>
+                  <div class="wb-field"><label>启用开关</label><label class="wb-check"><input type="checkbox" id="wbApiOn"> 我已了解，允许本次主动请求</label></div>
+                </div>
+                <div class="wb-actions" style="margin-top:14px"><button class="wb-btn ghost sm" id="wbApiTest" type="button">测试生成一段文案</button><span class="wb-status">默认状态：不使用 API，零网络请求</span></div>
+                <div class="wb-api-out" id="wbApiOut"></div>
+              </div>
+            </details>
+
+          </div>
+        </div>
+
+      </div>
     </section>
 
     <!-- ============ 01 原理 ============ -->
@@ -924,6 +1358,504 @@ body::before{
       });
     }, { threshold: 0.08 });
     revealEls.forEach(function (el) { revObs.observe(el); });
+  }
+
+  /* ---------- 多平台电商文案人机协同工作台（纯前端规则/模板模拟） ---------- */
+  var WB_TEMP = [
+    { name:'低温稳重', desc:'第三人称、陈述句、参数优先、零 emoji',
+      st:{ '句式':'短陈述句，不用感叹号', '人称':'第三人称 / 商品视角', 'emoji 密度':'0（不使用）', '用词倾向':'规格、适用、以详情页为准' } },
+    { name:'中温种草', desc:'第一人称、生活场景、少量 emoji',
+      st:{ '句式':'中等长度，偶有感叹', '人称':'第一人称「我」', 'emoji 密度':'1–2 个 / 篇', '用词倾向':'最近、挺戳我、日常、可以看看' } },
+    { name:'高温网感', desc:'口语感叹、网络热词、高 emoji 密度',
+      st:{ '句式':'短句连发，多感叹号', '人称':'第二人称「你 / 家人们」', 'emoji 密度':'4 个以上 / 篇', '用词倾向':'谁懂啊、闭眼入、绝绝子、冲' } }
+  ];
+  var WB_PLAT = [
+    { id:'title',  name:'商品标题',        tag:'搜索 / 货架',        ic:'T' },
+    { id:'xhs',    name:'小红书笔记',      tag:'种草 · emoji + 标签', ic:'X' },
+    { id:'video',  name:'短视频 3 秒口播', tag:'前 3 秒钩子',        ic:'V' },
+    { id:'wx',     name:'朋友圈短文案',    tag:'私域 / 短句',        ic:'W' },
+    { id:'detail', name:'详情页卖点表',    tag:'参数 / 结构化',      ic:'D', wide:true, table:true }
+  ];
+  /* 只收录确切的绝对化 / 极限 / 功效词，不收录单字「最」，从源头避免误判「最近 / 最后 / 最终」 */
+  var WB_LEX = [
+    { w:'全网最适合', cat:'绝对化用语', rep:'比较适合', fix:'去掉范围限定与极限词，改为相对表述', sev:2 },
+    { w:'全网最强',   cat:'绝对化用语', rep:'不少用户反馈表现较稳', fix:'删除"全网 / 最强"，改为可核验的描述', sev:2 },
+    { w:'最好用',     cat:'绝对化用语', rep:'更适合', fix:'改为"更适合 / 用着顺手"', sev:2 },
+    { w:'最适合',     cat:'绝对化用语', rep:'比较适合', fix:'改为"比较适合"等相对表述', sev:2 },
+    { w:'最值得',     cat:'绝对化用语', rep:'比较值得', fix:'改为相对表述', sev:2 },
+    { w:'最划算',     cat:'绝对化用语', rep:'价格比较合适', fix:'改为相对表述或标注活动条件', sev:2 },
+    { w:'最低价',     cat:'绝对化用语', rep:'价格以页面为准', fix:'价格类极限词需删除', sev:2 },
+    { w:'最高级',     cat:'绝对化用语', rep:'配置较完整', fix:'改为具体参数', sev:2 },
+    { w:'第一名',     cat:'绝对化用语', rep:'靠前', fix:'排名类表述需权威依据，建议删除', sev:2 },
+    { w:'销量冠军',   cat:'绝对化用语', rep:'口碑不错', fix:'需权威数据支撑，建议删除', sev:2 },
+    { w:'国家级',     cat:'绝对化用语', rep:'符合相关标准', fix:'"国家级"属禁用表述，改为具体标准编号', sev:2 },
+    { w:'绝对',       cat:'绝对化用语', rep:'相对稳妥', fix:'"绝对"属禁用词，删除或改相对表述', sev:2 },
+    { w:'顶级',       cat:'绝对化用语', rep:'配置较完整', fix:'改为具体参数描述', sev:2 },
+    { w:'极致',       cat:'绝对化用语', rep:'比较到位', fix:'改为具体描述', sev:2 },
+    { w:'全网',       cat:'绝对化用语', rep:'不少用户', fix:'范围限定需有依据，建议删除', sev:1 },
+    { w:'最好',       cat:'绝对化用语', rep:'更适合', fix:'改为"更适合 / 口碑不错"', sev:2 },
+    { w:'最佳',       cat:'绝对化用语', rep:'较合适', fix:'改为相对表述', sev:2 },
+    { w:'最强',       cat:'绝对化用语', rep:'表现较稳', fix:'改为可核验的描述', sev:2 },
+    { w:'第一',       cat:'绝对化用语', rep:'靠前', fix:'排名类表述需权威依据，建议删除', sev:2 },
+    { w:'唯一',       cat:'绝对化用语', rep:'较少见', fix:'改为相对表述', sev:2 },
+    { w:'首选',       cat:'绝对化用语', rep:'可以考虑', fix:'改为相对表述', sev:2 },
+    { w:'100%',       cat:'数据 / 承诺', rep:'多数用户反馈', fix:'比例与好评需可核验数据，建议删除或标注来源', sev:2 },
+    { w:'零风险',     cat:'数据 / 承诺', rep:'使用前请看说明', fix:'不得作无风险承诺', sev:2 },
+    { w:'永久',       cat:'数据 / 承诺', rep:'以说明为准', fix:'不得作永久性承诺', sev:2 },
+    { w:'无副作用',   cat:'医疗 / 功效宣称', rep:'使用前请看说明', fix:'涉安全性宣称，需资质与说明书支撑', sev:2 },
+    { w:'立竿见影',   cat:'医疗 / 功效宣称', rep:'逐步体会', fix:'效果承诺需删除', sev:2 },
+    { w:'治愈',       cat:'医疗 / 功效宣称', rep:'有帮助', fix:'医疗功效宣称需删除', sev:2 },
+    { w:'根治',       cat:'医疗 / 功效宣称', rep:'有助于', fix:'医疗功效宣称需删除', sev:2 },
+    { w:'疗效',       cat:'医疗 / 功效宣称', rep:'使用感受', fix:'医疗功效宣称需删除', sev:2 },
+    { w:'治疗',       cat:'医疗 / 功效宣称', rep:'日常使用', fix:'医疗功效宣称需删除', sev:2 },
+    { w:'消炎',       cat:'医疗 / 功效宣称', rep:'日常清洁', fix:'需检测报告支撑', sev:2 },
+    { w:'抗菌',       cat:'医疗 / 功效宣称', rep:'易清洁', fix:'需检测报告支撑', sev:2 }
+  ];
+  var WB_AI = [
+    { w:'谁懂啊', rep:'说点实在的' }, { w:'直接封神', rep:'用着挺顺手' }, { w:'封神', rep:'挺顺手' },
+    { w:'闭眼入', rep:'可以先了解' }, { w:'闭眼冲', rep:'可以先了解' }, { w:'绝绝子', rep:'细节到位' },
+    { w:'yyds', rep:'挺耐用' }, { w:'家人们', rep:'朋友们' }, { w:'双重暴击', rep:'两点都到位' },
+    { w:'冲就完事', rep:'可以先看看' }, { w:'冲就完事了', rep:'可以先看看' },
+    { w:'不允许还有人没看过', rep:'如果还没看过' }, { w:'不允许你还没下单', rep:'可以先了解再决定' },
+    { w:'不接受反驳', rep:'欢迎补充' }, { w:'福音来了', rep:'可以看看这款' },
+    { w:'神仙好物', rep:'日常好物' }, { w:'本命款', rep:'常用款' }, { w:'绝了', rep:'挺不错' },
+    { w:'不容错过', rep:'可以看看' }, { w:'值得拥有', rep:'可以了解' }
+  ];
+  var WB_SAFE = ['最近','最后','最终','最初','最末'];
+  WB_LEX.sort(function (a, b) { return b.w.length - a.w.length; });
+  WB_AI.sort(function (a, b) { return b.w.length - a.w.length; });
+  function wbRx(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  var WB_LEX_SRC = WB_LEX.map(function (x) { return wbRx(x.w); }).join('|');
+  var WB_AI_SRC = WB_AI.map(function (x) { return wbRx(x.w); }).join('|');
+  function wbLex(w) { for (var i = 0; i < WB_LEX.length; i++) if (WB_LEX[i].w === w) return WB_LEX[i]; return null; }
+  function wbAi(w) { for (var i = 0; i < WB_AI.length; i++) if (WB_AI[i].w === w) return WB_AI[i]; return null; }
+  function wbEsc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]; }); }
+  function wbClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  var WB = { step:1, temp:1, generated:false, dirty:false, c:null, matrix:[], sentences:{}, issues:{}, log:[], toastTimer:null };
+
+  /* ---------- 模板生成 ---------- */
+  function wbMake(c, t) {
+    var n = c.name, a = c.aud;
+    var s1 = c.sell[0] || '细节到位', s2 = c.sell[1] || '上手简单', s3 = c.sell[2] || '日常好用';
+    function M(id, text) { return { id:id, text:text, table:false }; }
+    function D(rows) {
+      return { id:'detail', table:true, rows:rows, text:'', sentences:rows.map(function (r) { return r[0] + '：' + r[1] + '（依据：' + r[2] + '）'; }) };
+    }
+    var title = [
+      n + ' ' + s1 + ' ' + s2 + '｜适用于' + a + '｜规格以详情页为准',
+      n + '｜' + s1 + ' · ' + s2 + '，' + a + '日常可用 ✨',
+      '全网最适合' + a + '的' + n + '！' + s1 + ' ' + s2 + ' 100% 好评 🔥'
+    ][t];
+    var xhs = [
+      '【' + n + '｜使用记录】\n面向' + a + '，整理三条可核对的信息：' + s1 + '、' + s2 + '、' + s3 + '。参数与适用范围建议以商品详情页为准。\n#好物记录 #' + a + ' #理性选购 🌿',
+      '最近用到 ' + n + '，' + a + '应该会懂 ✨\n' + s1 + '这点挺戳我，' + s2 + '也没拖后腿，' + s3 + '属于随手一用就想安利的类型。\n综合看是我最近买过最好用的一版，先码住 🌿\n#日常分享 #' + a + ' #' + n,
+      '谁懂啊！！' + n + ' 直接封神 🥳🔥\n' + a + '闭眼入，' + s1 + '+' + s2 + ' 双重暴击，' + s3 + ' 绝绝子！\n顶级体验，绝对不容错过，全网销量冠军，冲就完事 💥\n#神仙好物 #' + a + ' #' + n + ' #yyds ✨🔥'
+    ][t];
+    var video = [
+      '（0–3 秒）' + n + '，' + s1 + '、' + s2 + '。\n面向' + a + '，以下信息以商品详情页标注为准。',
+      '（0–3 秒）先别划走 ✨ ' + a + '看这里：' + n + '，' + s1 + '，' + s2 + '，最近天天在用。\n' + s3 + '这点挺加分，想细看可以翻详情页。',
+      '（0–3 秒）家人们！！' + a + '的福音来了 🥳\n' + n + '：' + s1 + '、' + s2 + '，绝对是今年最值得入的一件 🔥\n3 秒说完，闭眼冲，不允许你还没下单 💥'
+    ][t];
+    var wx = [
+      n + '｜' + s1 + ' / ' + s2 + '。适用于' + a + '，参数见详情页。',
+      '最近被问了好几次，统一回一句：' + n + '，' + s1 + '，' + s2 + '，我自己留了一个 🌿',
+      '统一回复：' + n + ' 100% 有效，绝对无副作用，' + a + '闭眼入 🔥\n国家级品质，第一名的选择，不接受反驳 🥳'
+    ][t];
+    var rows = [
+      [ [s1, '对应商品基础参数，建议以详情页标注为准', '商品参数表'],
+        [s2, '面向' + a + '的常规使用场景', '场景归纳'],
+        [s3, '可选配置与组合信息', '详情页'] ],
+      [ [s1, '基础参数与适用范围以详情页为准', '商品参数表'],
+        [s2, '用过都说好，最好用的一档，100% 推荐', '主观评价（待核验）'],
+        [s3, '面向' + a + '的常见搭配', '场景归纳'] ],
+      [ [s1, '全网最强，顶级配置，绝对领先', '宣传口径（待核验）'],
+        [s2, '100% 有效，无副作用，治愈选择困难', '宣传口径（待核验）'],
+        [s3, '第一名口碑，销量冠军', '平台口径（待核验）'] ]
+    ][t];
+    return [ M('title', title), M('xhs', xhs), M('video', video), M('wx', wx), D(rows) ];
+  }
+
+  /* ---------- 逐句扫描 ---------- */
+  function wbSafeAt(text, idx, w) {
+    for (var k = 0; k < WB_SAFE.length; k++) {
+      var sw = WB_SAFE[k], p = text.indexOf(sw, Math.max(0, idx - 3));
+      if (p !== -1 && idx >= p && idx + w.length <= p + sw.length) return true;
+    }
+    return false;
+  }
+  function wbScan(text) {
+    var hits = [], seen = {}, m;
+    var re = new RegExp('(' + WB_LEX_SRC + ')', 'g');
+    while ((m = re.exec(text)) !== null) {
+      if (wbSafeAt(text, m.index, m[0])) continue;
+      var e = wbLex(m[0]);
+      if (e && !seen['L' + m[0]]) { seen['L' + m[0]] = 1; hits.push({ w:m[0], cat:e.cat, rep:e.rep, fix:e.fix, sev:e.sev, kind:'risk' }); }
+    }
+    var re2 = new RegExp('(' + WB_AI_SRC + ')', 'g');
+    while ((m = re2.exec(text)) !== null) {
+      if (seen['A' + m[0]]) continue;
+      var a = wbAi(m[0]);
+      seen['A' + m[0]] = 1;
+      hits.push({ w:m[0], cat:'AI 味表达', rep:a.rep, fix:'换成具体的参数、场景或细节，减少套话', sev:0, kind:'ai' });
+    }
+    return hits;
+  }
+  function wbSplit(text) {
+    return (text.match(/[^。！？!?；;\n]+[。！？!?；;\n]?/g) || []).filter(function (s) { return s.trim().length > 0; });
+  }
+  function wbAnalyze() {
+    WB.sentences = {}; WB.issues = {};
+    WB.matrix.forEach(function (item) {
+      var sents = item.table ? item.sentences.slice() : wbSplit(item.text);
+      WB.sentences[item.id] = sents;
+      var arr = [];
+      sents.forEach(function (s, i) {
+        var hits = wbScan(s);
+        if (hits.length) arr.push({ pid:item.id, sid:i, text:s, hits:hits, action:null, replacement:null });
+      });
+      WB.issues[item.id] = arr;
+    });
+  }
+
+  /* ---------- 状态与计算 ---------- */
+  function wbPlat(id) { for (var i = 0; i < WB_PLAT.length; i++) if (WB_PLAT[i].id === id) return WB_PLAT[i]; return WB_PLAT[0]; }
+  function wbIssue(pid, sid) { var a = WB.issues[pid] || []; for (var i = 0; i < a.length; i++) if (a[i].sid === sid) return a[i]; return null; }
+  function wbFinal(pid) {
+    var s = WB.sentences[pid] || [], out = [];
+    s.forEach(function (txt, i) {
+      var iss = wbIssue(pid, i);
+      if (iss && iss.action === 'delete') return;
+      if (iss && iss.action === 'replace' && iss.replacement !== null) out.push(iss.replacement);
+      else out.push(txt);
+    });
+    return out.join(pid === 'detail' ? '\n' : '');
+  }
+  function wbScores(pid) {
+    var iss = WB.issues[pid] || [], risk = 0, ai = 0;
+    iss.forEach(function (x) {
+      if (x.action === 'replace' || x.action === 'delete') return;
+      if (x.hits.some(function (h) { return h.kind === 'risk'; })) risk++;
+      if (x.hits.some(function (h) { return h.kind === 'ai'; })) ai++;
+    });
+    var fin = wbFinal(pid), c = WB.c || { name:'', sell:[], aud:'' };
+    var comp = wbClamp(100 - risk * 18, 35, 100);
+    var emo = (fin.match(/[\u2600-\u27BF]|[\uD800-\uDBFF][\uDC00-\uDFFF]/g) || []).length;
+    var nat = wbClamp(100 - ai * 11 - (WB.temp === 2 ? 10 : 0) - (emo > 4 ? 7 : 0), 40, 100);
+    var dens = 52;
+    if (c.name && fin.indexOf(c.name) >= 0) dens += 8;
+    c.sell.forEach(function (s) { if (s && fin.indexOf(s) >= 0) dens += 4; });
+    if (c.aud && fin.indexOf(c.aud) >= 0) dens += 8;
+    if (/\d/.test(fin)) dens += 7;
+    if (/详情页|参数|依据|规格/.test(fin)) dens += 6;
+    if (pid === 'detail') dens += 15;
+    dens -= iss.filter(function (x) { return x.action === 'delete'; }).length * 5;
+    return { comp:comp, nat:nat, dens:wbClamp(dens, 30, 100), risk:risk, ai:ai };
+  }
+  function wbAdvice(sc) {
+    var a = [];
+    if (sc.comp < 80) a.push('删除或替换 ' + sc.risk + ' 处绝对化 / 功效表述，并核对参数与资质');
+    if (sc.nat < 80) a.push('把 ' + sc.ai + ' 处套话换成具体使用场景与细节（可点「一键去 AI 味」）');
+    if (sc.dens < 70) a.push('补充参数、适用人群或可核验信息，提高信息密度');
+    return a.length ? '修改建议：' + a.join('；') + '。' : '修改建议：暂无需处理，人工确认后即可定稿。';
+  }
+  function wbPill(label, v) {
+    return '<span class="wb-score ' + (v >= 80 ? 'g' : v >= 60 ? 'm' : 'b') + '">' + label + ' ' + v + '</span>';
+  }
+  function wbContrib() {
+    var total = 0, handled = 0, riskLeft = 0;
+    WB_PLAT.forEach(function (p) {
+      total += (WB.sentences[p.id] || []).length;
+      (WB.issues[p.id] || []).forEach(function (x) {
+        if (x.action) handled++;
+        if (!x.action && x.hits.some(function (h) { return h.kind === 'risk'; })) riskLeft++;
+      });
+    });
+    var h = total ? Math.round(handled / total * 100) : 0;
+    return { m:100 - h, h:h, total:total, handled:handled, riskLeft:riskLeft };
+  }
+  function wbHi(text, hits) {
+    var s = wbEsc(text), list = hits.slice().sort(function (a, b) { return b.w.length - a.w.length; });
+    list.forEach(function (x) { s = s.split(wbEsc(x.w)).join('\u0001' + wbEsc(x.w) + '\u0002'); });
+    return s.replace(/\u0001/g, '<span class="wb-hit">').replace(/\u0002/g, '</span>');
+  }
+  function wbOrigHtml(pid) {
+    var s = WB.sentences[pid] || [], out = '';
+    s.forEach(function (t, i) {
+      var iss = wbIssue(pid, i);
+      if (iss && iss.action === 'delete') out += '<del>' + wbEsc(t) + '</del>';
+      else if (iss && iss.action === 'replace') out += '<mark>' + wbEsc(t) + '</mark>';
+      else out += wbEsc(t);
+    });
+    return out;
+  }
+  function wbFinalHtml(pid) {
+    var s = WB.sentences[pid] || [], out = '';
+    s.forEach(function (t, i) {
+      var iss = wbIssue(pid, i);
+      if (iss && iss.action === 'delete') return;
+      if (iss && iss.action === 'replace') out += '<ins>' + wbEsc(iss.replacement || '') + '</ins>';
+      else out += wbEsc(t);
+    });
+    return out;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function wbTempUI() {
+    var cfg = WB_TEMP[WB.temp];
+    document.getElementById('wbTempBadge').textContent = cfg.name;
+    document.getElementById('wbTempDesc').textContent = cfg.desc;
+    document.querySelectorAll('.wb-temp-labels span').forEach(function (s, i) { s.classList.toggle('on', i === WB.temp); });
+    var html = '';
+    Object.keys(cfg.st).forEach(function (k) { html += '<div><dt>' + wbEsc(k) + '</dt><dd>' + wbEsc(cfg.st[k]) + '</dd></div>'; });
+    document.getElementById('wbStrategy').innerHTML = html;
+    document.getElementById('wbStrategy2').innerHTML = html;
+  }
+  function wbRenderMatrix() {
+    var html = '';
+    WB.matrix.forEach(function (item) {
+      var p = wbPlat(item.id);
+      html += '<div class="wb-pcard' + (p.wide ? ' wide' : '') + '"><div class="wb-pc-head"><span class="wb-pc-ic">' + p.ic + '</span><b>' + p.name + '</b><span class="wb-pc-tag">' + p.tag + '</span></div>';
+      if (item.table) {
+        html += '<div class="wb-pc-body" style="padding:0"><table class="wb-table"><thead><tr><th>卖点</th><th>说明</th><th>依据</th></tr></thead><tbody>';
+        item.rows.forEach(function (r) { html += '<tr><td>' + wbEsc(r[0]) + '</td><td>' + wbEsc(r[1]) + '</td><td>' + wbEsc(r[2]) + '</td></tr>'; });
+        html += '</tbody></table></div>';
+      } else { html += '<div class="wb-pc-body">' + wbEsc(item.text) + '</div>'; }
+      html += '<div class="wb-pc-foot">机器初稿 · ' + WB_TEMP[WB.temp].name + ' · 待 Step3 体检</div></div>';
+    });
+    document.getElementById('wbMatrix').innerHTML = html;
+    document.getElementById('wbStat').innerHTML =
+      '<span>平台 ' + WB.matrix.length + ' 个</span><span>风格：' + WB_TEMP[WB.temp].name + '</span>' +
+      '<span>商品：' + wbEsc(WB.c.name) + '</span><span>人群：' + wbEsc(WB.c.aud) + '</span><span>卖点 ' + WB.c.sell.length + ' 条</span>';
+  }
+  function wbRenderAudit() {
+    var ct = wbContrib();
+    document.getElementById('wbAuditSum').innerHTML =
+      '<span class="wb-as-n"><span class="wb-as-num">' + ct.total + '</span>句待检</span>' +
+      '<span class="wb-as-n"><span class="wb-as-num">' + (ct.handled) + '</span>句已人工处置</span>' +
+      '<span class="wb-as-n"><span class="wb-as-num">' + ct.riskLeft + '</span>处风险未处置</span>' +
+      '<span class="wb-as-tip">词表为《广告法》常见禁用表述的演示集合；"最近 / 最后 / 最终" 不参与匹配</span>';
+    var html = '';
+    WB_PLAT.forEach(function (p) {
+      var sc = wbScores(p.id), sents = WB.sentences[p.id] || [], iss = WB.issues[p.id] || [];
+      html += '<div class="wb-audit-item"><div class="wb-ai-top"><b>' + p.name + '</b>' +
+        wbPill('合规', sc.comp) + wbPill('自然度', sc.nat) + wbPill('信息密度', sc.dens) +
+        '<span class="wb-pc-tag">' + sents.length + ' 句 / ' + iss.length + ' 句需处理</span></div>' +
+        '<div class="wb-ai-adv">' + wbEsc(wbAdvice(sc)) + '</div>';
+      iss.forEach(function (x) {
+        var riskHit = x.hits.filter(function (h) { return h.kind === 'risk'; })[0] || x.hits[0];
+        html += '<div class="wb-issue' + (x.action ? ' ok' : '') + '"><div class="wb-is-tx">' + wbHi(x.text, x.hits) + '</div><div>';
+        x.hits.forEach(function (h) { html += '<span class="wb-is-cat">' + wbEsc(h.cat) + '：' + wbEsc(h.w) + '</span>'; });
+        html += '</div><div class="wb-is-fix">建议：' + wbEsc(riskHit.fix) + '</div><div class="wb-is-btns">';
+        [['keep','采纳'],['delete','删除'],['replace','替换']].forEach(function (b) {
+          html += '<button type="button" class="wb-mini' + (b[0] === 'replace' ? ' pri' : '') + (x.action === b[0] ? ' on' : '') +
+            '" data-act="' + b[0] + '" data-pid="' + p.id + '" data-sid="' + x.sid + '">' + b[1] + '</button>';
+        });
+        if (x.action) html += '<span class="wb-is-cat" style="background:#eaf5ec;color:#2f6b41;border-color:#cfe6d4">已' +
+          (x.action === 'keep' ? '采纳确认' : x.action === 'delete' ? '删除' : '替换') + '（再点可撤销）</span>';
+        html += '</div></div>';
+      });
+      html += '</div>';
+    });
+    document.getElementById('wbAuditList').innerHTML = html;
+    var L = '', R = '';
+    WB_PLAT.forEach(function (p) {
+      L += '<p class="wb-cp-p"><b>' + p.name + '</b>' + wbOrigHtml(p.id) + '</p>';
+      R += '<p class="wb-cp-p"><b>' + p.name + '</b>' + wbFinalHtml(p.id) + '</p>';
+    });
+    document.getElementById('wbCompare').innerHTML =
+      '<div class="wb-cp-col"><div class="wb-cp-h">机器初稿（未处理）</div><div class="wb-cp-b">' + L + '</div></div>' +
+      '<div class="wb-cp-col"><div class="wb-cp-h h">人工定稿（实时）</div><div class="wb-cp-b">' + R + '</div></div>';
+    document.getElementById('wbContrib').innerHTML =
+      '<div class="wb-contrib-h"><span>机器贡献 <b>' + ct.m + '%</b></span><span>人工贡献 <b>' + ct.h + '%</b></span></div>' +
+      '<div class="wb-contrib-bar"><i class="m" style="width:' + ct.m + '%"></i><i class="h" style="width:' + ct.h + '%"></i></div>' +
+      '<p class="wb-contrib-note">共 ' + ct.total + ' 句，其中 ' + ct.handled + ' 句被人工删除 / 替换 / 采纳确认。比例按被人工处理的句子占比估算，用于展示分工，不代表真实工时。</p>';
+    document.getElementById('wbContribMini').textContent = '人机贡献：机器 ' + ct.m + '% / 人工 ' + ct.h + '%';
+  }
+  function wbRenderExport() {
+    var ct = wbContrib();
+    document.getElementById('wbExportStat').innerHTML =
+      '<span>平台定稿 ' + WB_PLAT.length + ' 份</span><span>修改记录 ' + WB.log.length + ' 条</span>' +
+      '<span>剩余风险句 ' + ct.riskLeft + ' 处</span><span>人工贡献 ' + ct.h + '%</span>';
+    var html = '';
+    WB_PLAT.forEach(function (p) {
+      html += '<div class="wb-ex-item"><b>' + p.name + '</b><p>' + wbEsc(wbFinal(p.id)) + '</p></div>';
+    });
+    document.getElementById('wbExportList').innerHTML = html;
+    document.getElementById('wbLog').innerHTML = WB.log.length
+      ? WB.log.map(function (x, i) { return '<li><span class="wb-lg-t">' + String(i + 1).padStart(2, '0') + '</span>' + wbEsc(x) + '</li>'; }).join('')
+      : '<li>暂无人工修改，当前均为机器初稿，建议人工确认后再发布。</li>';
+  }
+  function wbPackage() {
+    var c = WB.c, cfg = WB_TEMP[WB.temp], lines = [];
+    lines.push('机器作家 · 多平台电商文案发布包');
+    lines.push('生成时间：' + new Date().toLocaleString());
+    lines.push('商品：' + c.name + ' ｜ 卖点：' + c.sell.join('、') + ' ｜ 人群：' + c.aud);
+    lines.push('风格：' + cfg.name + '（' + cfg.desc + '）');
+    lines.push('风格策略：' + Object.keys(cfg.st).map(function (k) { return k + '=' + cfg.st[k]; }).join('；'));
+    lines.push('');
+    WB_PLAT.forEach(function (p, i) { lines.push('【' + (i + 1) + '】' + p.name); lines.push(wbFinal(p.id)); lines.push(''); });
+    lines.push('—— 修改记录');
+    if (WB.log.length) WB.log.forEach(function (x, i) { lines.push((i + 1) + '. ' + x); });
+    else lines.push('（暂无人工修改，均为机器初稿，建议人工确认后再发布）');
+    var ct = wbContrib();
+    lines.push('');
+    lines.push('—— 人机贡献：机器 ' + ct.m + '% / 人工 ' + ct.h + '%（按被人工处理的句子占比估算）');
+    lines.push('—— 说明：本发布包由前端规则 / 模板模拟生成，参数、功效与资质请人工核验后发布。');
+    return lines.join('\n');
+  }
+
+  /* ---------- 交互 ---------- */
+  function wbToast(msg) {
+    var t = document.getElementById('wbToast');
+    t.textContent = msg;
+    clearTimeout(WB.toastTimer);
+    WB.toastTimer = setTimeout(function () { t.textContent = ''; }, 2800);
+  }
+  function wbBuild() {
+    var name = document.getElementById('wbName').value.trim() || '轻量保温杯';
+    var sellRaw = document.getElementById('wbSell').value.trim() || '保温持久, 一键开盖, 轻量便携';
+    var aud = document.getElementById('wbAud').value.trim() || '通勤上班族';
+    var sell = sellRaw.split(/[,，、;；\s]+/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 4);
+    if (!sell.length) sell = ['细节到位'];
+    WB.c = { name:name, sell:sell, aud:aud };
+    WB.temp = parseInt(document.getElementById('wbTemp').value, 10) || 0;
+    WB.matrix = wbMake(WB.c, WB.temp);
+    wbAnalyze();
+    WB.log = []; WB.generated = true; WB.dirty = false;
+    wbTempUI(); wbRenderMatrix(); wbRenderAudit(); wbRenderExport();
+  }
+  function wbGoto(n) {
+    if (n > 1 && !WB.generated) { wbToast('请先在 Step1 点击「生成矩阵并进入 Step2」。'); return; }
+    if (WB.dirty && WB.generated && n >= 2) wbBuild();
+    WB.step = n;
+    document.querySelectorAll('.wb-pane').forEach(function (p) { p.classList.toggle('active', p.id === 'wbPane' + n); });
+    document.querySelectorAll('.wb-step').forEach(function (s) {
+      var k = parseInt(s.getAttribute('data-step'), 10);
+      s.classList.toggle('active', k === n);
+      s.classList.toggle('done', k < n);
+    });
+  }
+  function wbApplyAction(pid, sid, act) {
+    var iss = wbIssue(pid, sid); if (!iss) return;
+    var pname = wbPlat(pid).name, short = iss.text.trim().slice(0, 42);
+    if (iss.action === act) {
+      iss.action = null; iss.replacement = null;
+      WB.log.push('[' + pname + '] 撤销处置：「' + short + '」');
+    } else if (act === 'replace') {
+      var t = iss.text;
+      iss.hits.forEach(function (h) { t = t.split(h.w).join(h.rep); });
+      iss.replacement = t; iss.action = 'replace';
+      WB.log.push('[' + pname + '] 替换问题句：「' + short + '」→「' + t.trim().slice(0, 42) + '」');
+    } else if (act === 'delete') {
+      iss.action = 'delete';
+      WB.log.push('[' + pname + '] 删除问题句：「' + short + '」');
+    } else {
+      iss.action = 'keep';
+      WB.log.push('[' + pname + '] 采纳确认（保留并由人工负责）：「' + short + '」');
+    }
+    wbRenderAudit(); wbRenderExport();
+  }
+  function wbBatch(kind) {
+    var n = 0;
+    WB_PLAT.forEach(function (p) {
+      (WB.issues[p.id] || []).forEach(function (iss) {
+        var want = kind === 'ai' ? iss.hits.some(function (h) { return h.kind === 'ai'; }) : iss.hits.some(function (h) { return h.kind === 'risk'; });
+        if (!want || iss.action === 'replace' || iss.action === 'delete') return;
+        if (kind === 'ai' && iss.hits.some(function (h) { return h.kind === 'risk'; })) return;
+        var t = iss.text;
+        iss.hits.forEach(function (h) { if (kind === 'ai' ? h.kind === 'ai' : h.kind === 'risk') t = t.split(h.w).join(h.rep); });
+        iss.replacement = t; iss.action = 'replace';
+        WB.log.push('[' + p.name + '] 批量' + (kind === 'ai' ? '去 AI 味' : '替换风险词') + '：「' + iss.text.trim().slice(0, 36) + '」');
+        n++;
+      });
+    });
+    wbRenderAudit(); wbRenderExport();
+    wbToast(kind === 'ai' ? '已处理 ' + n + ' 处套话（自然度已重算）' : '已替换 ' + n + ' 处风险表述（合规分已重算）');
+  }
+  function wbCopy(text, btn, label) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); btn.textContent = '已复制'; } catch (e) { btn.textContent = '复制失败'; }
+    document.body.removeChild(ta);
+    setTimeout(function () { btn.textContent = label; }, 1800);
+  }
+
+  var wbRoot = document.getElementById('demo');
+  if (wbRoot) {
+    wbTempUI();
+    document.getElementById('wbSteps').addEventListener('click', function (e) {
+      var li = e.target.closest ? e.target.closest('.wb-step') : null;
+      if (li) wbGoto(parseInt(li.getAttribute('data-step'), 10));
+    });
+    document.querySelectorAll('[data-go]').forEach(function (b) {
+      b.addEventListener('click', function () { wbGoto(parseInt(b.getAttribute('data-go'), 10)); });
+    });
+    document.getElementById('wbTemp').addEventListener('input', function () {
+      WB.temp = parseInt(this.value, 10) || 0; WB.dirty = true; wbTempUI();
+      document.querySelectorAll('.wb-preset').forEach(function (x) { x.classList.remove('on'); });
+    });
+    document.getElementById('wbPresets').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.wb-preset') : null; if (!b) return;
+      document.getElementById('wbName').value = b.getAttribute('data-name');
+      document.getElementById('wbSell').value = b.getAttribute('data-sell');
+      document.getElementById('wbAud').value = b.getAttribute('data-aud');
+      WB.temp = parseInt(b.getAttribute('data-temp'), 10);
+      document.getElementById('wbTemp').value = WB.temp;
+      WB.dirty = true; wbTempUI();
+      document.querySelectorAll('.wb-preset').forEach(function (x) { x.classList.toggle('on', x === b); });
+      wbToast('已填入「' + b.getAttribute('data-name') + '」，点击生成即可查看 ' + WB_TEMP[WB.temp].name + ' 的文案。');
+    });
+    document.getElementById('wbGen').addEventListener('click', function () { wbBuild(); wbGoto(2); });
+    document.getElementById('wbRegen').addEventListener('click', function () { wbBuild(); wbGoto(2); wbToast('已按当前温度重新生成，人工处置记录已清空。'); });
+    document.getElementById('wbReset').addEventListener('click', function () {
+      document.getElementById('wbName').value = '轻量保温杯';
+      document.getElementById('wbSell').value = '保温持久, 一键开盖, 轻量便携';
+      document.getElementById('wbAud').value = '通勤上班族';
+      WB.temp = 1; document.getElementById('wbTemp').value = '1'; WB.dirty = true; wbTempUI();
+      document.querySelectorAll('.wb-preset').forEach(function (x, i) { x.classList.toggle('on', i === 0); });
+      wbToast('已恢复示例，可继续调整或重新生成。');
+    });
+    document.getElementById('wbAuditList').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.wb-mini[data-act]') : null;
+      if (b) wbApplyAction(b.getAttribute('data-pid'), parseInt(b.getAttribute('data-sid'), 10), b.getAttribute('data-act'));
+    });
+    document.getElementById('wbDeAI').addEventListener('click', function () { wbBatch('ai'); });
+    document.getElementById('wbFixAll').addEventListener('click', function () { wbBatch('risk'); });
+    document.getElementById('wbCopy').addEventListener('click', function () { wbCopy(wbPackage(), this, '复制发布包'); });
+    document.getElementById('wbDownload').addEventListener('click', function () {
+      var blob = new Blob([wbPackage()], { type:'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = '机器作家-发布包.txt';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 600);
+      wbToast('发布包已导出为 .txt 文件。');
+    });
+    document.getElementById('wbApiTest').addEventListener('click', function () {
+      var out = document.getElementById('wbApiOut');
+      var on = document.getElementById('wbApiOn').checked;
+      var url = document.getElementById('wbApiUrl').value.trim();
+      var key = document.getElementById('wbApiKey').value.trim();
+      var model = document.getElementById('wbApiModel').value.trim();
+      if (!on || !url || !key || !model) {
+        out.textContent = '当前未启用 API：留空即可完整离线使用上方工作台，本次未发起任何网络请求。';
+        return;
+      }
+      out.textContent = '请求中…（仅由本次主动点击触发）';
+      var prompt = '请用 ' + WB_TEMP[WB.temp].name + ' 的语气，为商品「' + (WB.c ? WB.c.name : '轻量保温杯') + '」写一句中文商品标题，不超过 30 字。';
+      fetch(url.replace(/\/+$/, '') + '/chat/completions', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + key },
+        body:JSON.stringify({ model:model, messages:[{ role:'user', content:prompt }] })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        var txt = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+        out.textContent = '返回预览：' + (txt || JSON.stringify(d)).slice(0, 500) +
+          '\n\n（仅预览，不会自动写入上方矩阵；本工作台默认仍使用本地模板，密钥不写入文件。）';
+      }).catch(function (err) {
+        out.textContent = '请求失败：' + err.message + '\n不影响离线工作台，可清除填写内容继续使用。';
+      });
+    });
   }
 
   /* 复制 Prompt */
